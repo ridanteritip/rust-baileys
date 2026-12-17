@@ -1,7 +1,7 @@
 {
-  "name": "@rexxhayanasidev/elaina-baileys",
-  "version": "1.5.1",
-  "description": "Elaina Baileys — an independently maintained Baileys distribution with integrated MessageBuilder, interactive messages, carousel/native-flow helpers, and Elaina-specific compatibility work.",
+  "name": "@ridanteritip/rust-baileys",
+  "version": "0.1.0",
+  "description": "A fork of elaina-baileys undergoing a partial Rust rewrite for improved performance and memory safety while preserving MessageBuilder and interactive message support.",
   "main": "src/index.js",
   "types": "src/index.d.ts",
   "type": "module",
@@ -51,12 +51,20 @@
     "interactive-messages",
     "js-whatsapp",
     "multi-device",
+    "rust",
+    "napi",
     "whatsapp",
     "whatsapp-api",
     "whatsapp-bot",
     "whatsapp-web"
   ],
-  "author": "RexxHayanasi",
+  "author": "ridanteritip",
+  "contributors": [
+    {
+      "name": "RexxHayanasi",
+      "url": "https://github.com/rexxzyid/elaina-baileys"
+    }
+  ],
   "license": "MIT",
   "dependencies": {
     "@adiwajshing/keyed-db": "^0.2.4",
@@ -94,6 +102,9 @@
       "optional": true
     },
     "@nekodb/client": {
+      "optional": true
+    },
+    "@audio-decode": {
       "optional": true
     },
     "audio-decode": {
@@ -162,9 +173,12 @@
   "devDependencies": {
     "dependency-cruiser": "^18.9.0"
   },
-  "homepage": "https://github.com/rexxzyid/elaina-baileys",
+  "homepage": "https://github.com/ridanteritip/rust-baileys",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/rexxzyid/elaina-baileys.git"
+    "url": "git+https://github.com/ridanteritip/rust-baileys.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ridanteritip/rust-baileys/issues"
   }
 }
