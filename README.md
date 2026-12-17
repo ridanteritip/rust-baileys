@@ -1,37 +1,28 @@
 <div align="center">
 
-<h1>💫 @rexxhayanasidev/elaina-baileys</h1>
+<h1>🦀 rust-baileys</h1>
 
-<p><em>A custom WhatsApp Web API library built on top of Baileys — enhanced, modernized, and equipped with a built-in MessageBuilder.</em></p>
+<p><em>A fork of <a href="https://github.com/rexxzyid/elaina-baileys">elaina-baileys</a> undergoing a partial Rust rewrite — aiming for better performance, memory safety, and modernized WhatsApp Web API handling while keeping the built-in MessageBuilder.</em></p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/rexxzyid/elaina-baileys/blob/main/media/Dark-Elaina-Baileys.jpeg">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/rexxzyid/elaina-baileys/blob/main/media/Light-Elaina-Baileys.jpeg">
-    <img alt="Elaina Baileys - Custom WhatsApp Web API Library" src="https://github.com/rexxzyid/elaina-baileys">
-  </picture>
-
-<br /><br />
+<br />
 
 <p>
-  <a href="https://www.npmjs.com/package/@rexxhayanasidev/elaina-baileys">
-    <img src="https://img.shields.io/npm/v/@rexxhayanasidev/elaina-baileys?color=blueviolet&label=version&logo=npm" alt="npm version" />
-  </a>
-  <a href="https://www.npmjs.com/package/@rexxhayanasidev/elaina-baileys">
-    <img src="https://img.shields.io/npm/dt/@rexxhayanasidev/elaina-baileys?color=blueviolet&label=downloads&logo=npm" alt="npm downloads" />
-  </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/license-MIT-success" alt="license" />
   </a>
+  <img src="https://img.shields.io/badge/Rust-Partial%20Rewrite%20(WIP)-DEA584?logo=rust&logoColor=white" alt="Rust WIP" />
   <img src="https://img.shields.io/badge/Node.js-%3E%3D20-339933?logo=node.js&logoColor=white" alt="Node.js" />
   <img src="https://img.shields.io/badge/Module-ESM-F7DF1E?logo=javascript&logoColor=black" alt="ESM" />
   <img src="https://img.shields.io/badge/MessageBuilder-v4.7-7F5AF0" alt="Message Builder" />
 </p>
 
+<!-- Uncomment kalau sudah publish ke npm atau punya channel sendiri
 <p>
-  <a href="https://whatsapp.com/channel/0029Vb8RvQKEFeXmGnJr621s">
-    <img src="https://img.shields.io/badge/Join-WhatsApp%20Channel-25D366?logo=whatsapp&logoColor=white" alt="WhatsApp Channel" />
+  <a href="https://www.npmjs.com/package/NAMA_PAKET_KAMU">
+    <img src="https://img.shields.io/npm/v/NAMA_PAKET_KAMU?color=orange&label=version&logo=npm" alt="npm version" />
   </a>
 </p>
+-->
 
 </div>
 
@@ -40,31 +31,33 @@
 </div>
 
 > [!IMPORTANT]
-> **`@rexxhayanasidev/elaina-baileys`** is an unofficial WhatsApp Web API library. It is not affiliated with, authorized, maintained, sponsored, or endorsed by WhatsApp or Meta.
+> **`rust-baileys`** is an unofficial WhatsApp Web API library. It is not affiliated with, authorized, maintained, sponsored, or endorsed by WhatsApp or Meta.
 >
 > Please use this project responsibly and ensure compliance with WhatsApp's Terms of Service and all applicable laws.
 
 > [!NOTE]
-> * **Ecosystem & Enhancements:** This project is built upon the Baileys ecosystem, featuring custom bug fixes, compatibility adjustments, interactive message support, and a built-in `MessageBuilder`.
+> * **Work in Progress:** This repository is currently migrating performance-critical parts of the Node.js codebase to **Rust** (partial rewrite). APIs and internal structures may evolve during the migration.
 > * **Experimental Features:** Features reconstructed from the WhatsApp Web bundle—along with their current verification status—are documented in [EXPERIMENTAL.md](EXPERIMENTAL.md).
 
-> [!CAUTION]
-> The previous project update channel is deprecated and no longer in use. All release notes, changelogs, and official announcements are now exclusively published through the **WhatsApp Channel** linked above.
+---
+
+## 🙏 Credits & Original Project
+
+This project is a fork of **`@rexxhayanasidev/elaina-baileys`**, which itself is built on top of the Baileys ecosystem. Full credit for the original foundation, bug fixes, compatibility adjustments, interactive message support, and the built-in `MessageBuilder` goes to the original author:
+
+* **Original Repository:** [rexxzyid/elaina-baileys](https://github.com/rexxzyid/elaina-baileys)
+* **Original Package:** [`@rexxhayanasidev/elaina-baileys`](https://www.npmjs.com/package/@rexxhayanasidev/elaina-baileys)
+* **Original Maintainer:** [rexxzyid](https://portofoliorexx.vercel.app) ([Email](mailto:rexxhayanasidev@gmail.com) • [Telegram](https://t.me/rexxhayanasi) • [WhatsApp Channel](https://whatsapp.com/channel/0029Vb8RvQKEFeXmGnJr621s))
 
 ---
 
 ## 🐞 Found a Bug or Have Questions?
 
-For inquiries, collaborations, bug reports, or general support, feel free to reach out through any of the following channels:
+For issues specific to this **Rust rewrite fork**, please open an issue in [this repository](https://github.com/ridanteritip/rust-baileys/issues).
 
+<!-- Ganti dengan kontak kamu kalau mau -->
 <p align="left">
-  <a href="mailto:rexxhayanasidev@gmail.com">
-    <img src="https://img.shields.io/badge/Email-Contact%20Me-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
-  </a>
-  <a href="https://t.me/rexxhayanasi">
-    <img src="https://img.shields.io/badge/Telegram-Contact%20Me-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram" />
-  </a>
-  <a href="https://portofoliorexx.vercel.app">
-    <img src="https://img.shields.io/badge/Website-Maintainer-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Website Maintainer" />
+  <a href="https://github.com/ridanteritip">
+    <img src="https://img.shields.io/badge/GitHub-ridanteritip-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
   </a>
 </p>
