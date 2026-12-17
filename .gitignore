@@ -7,3 +7,6 @@ proto-sync.txt
 site/
 site-api.json
 .wa-bundle/
+target/
+**/*.rs.bk
+*.node
