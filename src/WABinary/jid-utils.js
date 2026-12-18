@@ -1,5 +1,4 @@
 /* Elaina Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
-import { NATIVE_JID, nativeAddon as native } from '../native/addon.js';
 export const S_WHATSAPP_NET = '@s.whatsapp.net';
 export const OFFICIAL_BIZ_JID = '16505361212@c.us';
 export const SERVER_JID = 'server@c.us';
@@ -28,19 +27,9 @@ export const getServerFromDomainType = (initialServer, domainType) => {
     }
 };
 export const jidEncode = (user, server, device, agent) => {
-    if (NATIVE_JID && typeof user === 'string' && typeof server === 'string') {
-        const d = device ? Number(device) : null;
-        const a = agent ? Number(agent) : null;
-        if ((d === null || Number.isInteger(d)) && (a === null || Number.isInteger(a))) {
-            return native.jidEncode(user, server, d, a);
-        }
-    }
     return `${user || ''}${!!agent ? `_${agent}` : ''}${!!device ? `:${device}` : ''}@${server || 'lid'}`;
 };
 export const jidDecode = (jid) => {
-    if (NATIVE_JID && typeof jid === 'string') {
-        return native.jidDecode(jid) ?? undefined;
-    }
 
     const sepIdx = typeof jid === 'string' ? jid.indexOf('@') : -1;
     if (sepIdx < 0) {
@@ -94,9 +83,6 @@ export const isHostedLidUser = (jid) => jid?.endsWith('@hosted.lid');
 const botRegexp = /^1313555\d{4}$|^131655500\d{2}$/;
 export const isJidBot = (jid) => jid && botRegexp.test(jid.split('@')[0]) && jid.endsWith('@c.us');
 export const jidNormalizedUser = (jid) => {
-    if (NATIVE_JID && typeof jid === 'string') {
-        return native.jidNormalizedUser(jid);
-    }
     const result = jidDecode(jid);
     if (!result) {
         return '';
