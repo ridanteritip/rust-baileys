@@ -1,0 +1,13 @@
+[workspace]
+resolver = "2"
+members = ["crates/baileys-core", "crates/baileys-node"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/ridanteritip/rust-baileys"
+
+[profile.release]
+lto = true
+strip = "symbols"

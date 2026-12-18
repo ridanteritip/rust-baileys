@@ -32,6 +32,8 @@
     "verify:argo": "node ./script/verifyargo.js",
     "fetch:bundle": "node ./script/fetchbundle.js",
     "test:pairing": "node ./script/testpairing.js",
+    "build:rust": "node ./script/rustbuild.js",
+    "test:rust": "cargo test --manifest-path native/Cargo.toml -p baileys-core",
     "proto:update": "npm run sync:proto && npm run verify:proto && npm run verify:mex && npm run wa:update -- --apply --keep 2 && npm run update:version"
   },
   "engines": {
@@ -102,9 +104,6 @@
       "optional": true
     },
     "@nekodb/client": {
-      "optional": true
-    },
-    "@audio-decode": {
       "optional": true
     },
     "audio-decode": {
