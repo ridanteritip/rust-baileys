@@ -35,7 +35,7 @@ test('interactive native flow quick replies build like the documented shape', as
     assert.equal(getBizBinaryNode(content).tag, 'biz');
 });
 
-test('interactive call to action buttons map phone numbers and copy codes', async () => {
+test('interactive cta buttons map phone numbers and copy codes', async () => {
     const content = await build({
         interactive: {
             body: 'Your order has shipped',
@@ -54,6 +54,53 @@ test('interactive call to action buttons map phone numbers and copy codes', asyn
     assert.equal(params(buttons[1]).phone_number, '+15550100');
     assert.equal(params(buttons[2]).copy_code, 'SAVE10');
     assert.equal(content.interactiveMessage.header, undefined);
+});
+
+test('interactive biz nodes name the flow of the first button', async () => {
+    const copy = await build({
+        interactive: {
+            body: 'Kode kamu',
+            nativeFlow: { buttons: [{ type: 'cta_copy', text: 'Copy', code: 'SAVE10' }] }
+        }
+    });
+    assert.equal(getBizNodeForMessage(copy).content[0].content[0].attrs.name, 'cta_copy');
+    assert.equal(getBizBinaryNode(copy).content.find(node => node.tag === 'interactive').content[0].attrs.name, 'cta_copy');
+
+    const mixed = await build({
+        interactive: {
+            body: 'Campuran',
+            nativeFlow: {
+                buttons: [
+                    { type: 'cta_url', text: 'Open', url: 'https://example.com' },
+                    { type: 'quick_reply', id: 'x', text: 'X' }
+                ]
+            }
+        }
+    });
+    assert.equal(getBizNodeForMessage(mixed).content[0].content[0].attrs.name, 'mixed');
+    assert.equal(getBizBinaryNode(mixed).content.find(node => node.tag === 'interactive').content[0].attrs.name, 'mixed');
+
+    const mapped = await build({
+        interactive: {
+            body: 'Bayar',
+            nativeFlow: { buttons: [{ name: 'review_and_pay' }] }
+        }
+    });
+    assert.equal(getBizNodeForMessage(mapped).content[0].content[0].attrs.name, 'order_details');
+
+    const unknown = await build({
+        interactive: {
+            body: 'Pilih',
+            nativeFlow: {
+                buttons: [{
+                    type: 'single_select',
+                    title: 'Menu',
+                    sections: [{ title: 'A', rows: [{ id: 'a', title: 'A' }] }]
+                }]
+            }
+        }
+    });
+    assert.equal(getBizNodeForMessage(unknown).content[0].content[0].attrs.name, 'mixed');
 });
 
 test('interactive single_select keeps sections and rejects empty ones', async () => {
@@ -173,7 +220,7 @@ test('list message builds a single select list', async () => {
     await assert.rejects(build({ list: { sections: [{ title: 'x', rows: [] }] } }), /at least one row/);
 });
 
-test('reply buttons build a buttons message with a header type', async () => {
+test('reply buttons build an interactive native flow message with a header', async () => {
     const content = await build({
         replyButtons: {
             header: { title: 'Confirm' },
@@ -182,14 +229,15 @@ test('reply buttons build a buttons message with a header type', async () => {
             buttons: [{ id: 'yes', text: 'Yes' }, { id: 'no', text: 'No' }]
         }
     });
-    const bm = content.buttonsMessage;
-    assert.equal(bm.headerType, 2);
-    assert.equal(bm.text, 'Confirm');
-    assert.equal(bm.contentText, 'Continue with the order?');
-    assert.equal(bm.footerText, 'Shop');
-    assert.deepEqual(bm.buttons.map(b => b.buttonId), ['yes', 'no']);
+    const im = content.interactiveMessage;
+    assert.equal(im.header.title, 'Confirm');
+    assert.equal(im.body.text, 'Continue with the order?');
+    assert.equal(im.footer.text, 'Shop');
+    assert.deepEqual(im.nativeFlowMessage.buttons.map(b => b.name), ['quick_reply', 'quick_reply']);
+    assert.deepEqual(params(im.nativeFlowMessage.buttons[0]), { display_text: 'Yes', id: 'yes' });
     assert.equal(shouldIncludeBizBinaryNode(content), true);
     await assert.rejects(build({ replyButtons: { body: 'x', buttons: [] } }), /must not be empty/);
+    await assert.rejects(build({ buttonsMessage: { contentText: 'x', buttons: [] } }), /no longer sent/);
 });
 
 test('template message builds hydrated buttons', async () => {
@@ -236,10 +284,7 @@ test('list reply accepts the documented singleSelectReply shape', async () => {
 test('get biz node stays undefined for plain messages', () => {
     assert.equal(getBizNodeForMessage({ conversation: 'hi' }), undefined);
     assert.equal(getBizNodeForMessage(null), undefined);
-    assert.equal(
-        getBizNodeForMessage({ ephemeralMessage: { message: { buttonsMessage: { buttons: [] } } } }).content[0].tag,
-        'buttons'
-    );
+    assert.equal(getBizNodeForMessage({ ephemeralMessage: { message: { buttonsMessage: { buttons: [] } } } }), undefined);
 });
 
 test('get interactive response reads every reply type', () => {
