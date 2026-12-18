@@ -1,0 +1,75 @@
+{
+  "unit": "src/username/",
+  "files": 4,
+  "fingerprint": "bd01fcd396140556",
+  "file_sha256": {
+    "src/username/index.d.ts": "e0a12b7c8fe0f0111501f14971acf428a9ab4c96e6d7a5f1113e699931c889cc",
+    "src/username/index.js": "09aa1f0ddbd58b40350a2e8167d99c9c0d82377bdd739216bf83678c2d4805b2",
+    "src/username/notification.d.ts": "03c17c2a0cb0d04451ffea972d759ccbf22efed6d2276ed8c88d415badfb6eab",
+    "src/username/notification.js": "34fdc28002c563e12ba73534edd9d4deca654d844ae97639a2019fd0392a4692"
+  },
+  "closure": 2,
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": false,
+    "no_messages": false
+  },
+  "time_zone": {
+    "TZ": null
+  },
+  "locale": {
+    "LC_ALL": null,
+    "LC_CTYPE": null,
+    "LC_MESSAGES": null,
+    "LANG": "en_US.UTF-8"
+  },
+  "cases": 234,
+  "cases_hash": "154ac9d036e88b45",
+  "coverage": {
+    "lines": 143,
+    "reached": 143,
+    "files": [
+      {
+        "file": "src/username/index.js",
+        "lines": 59,
+        "reached": 59,
+        "missed": ""
+      },
+      {
+        "file": "src/username/notification.js",
+        "lines": 84,
+        "reached": 84,
+        "missed": ""
+      }
+    ]
+  },
+  "generated": 234,
+  "dropped": 0,
+  "inapplicable": 0,
+  "explored": [],
+  "sources": true,
+  "ran": [
+    "src/username/index.js",
+    "src/username/notification.js"
+  ],
+  "runtime": {
+    "program": "node",
+    "version": "v26.13.0",
+    "v8": "14.6.202.34-node.40",
+    "icu": "78.3",
+    "unicode": "17.0",
+    "tz": "2026e",
+    "cldr": "48.0",
+    "intl_locale": "en-US"
+  },
+  "invocation": {
+    "args": [
+      "record",
+      "rust/username-rs",
+      "--inputs",
+      "C:/Users/Administrator/AppData/Local/hermes/cache/scratch/username-inputs.jsonl"
+    ],
+    "cwd": "../.."
+  }
+}

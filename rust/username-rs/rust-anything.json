@@ -1,0 +1,127 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/username/",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "username-rs",
+  "exports": [
+    {
+      "name": "stripUsernamePrefix",
+      "file": "src/username/index.js",
+      "line": 21,
+      "params": [
+        {
+          "name": "username",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "displayUsername",
+      "file": "src/username/index.js",
+      "line": 24,
+      "params": [
+        {
+          "name": "username",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "validateUsername",
+      "file": "src/username/index.js",
+      "line": 27,
+      "params": [
+        {
+          "name": "username",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "isUsernamePin",
+      "file": "src/username/index.js",
+      "line": 57,
+      "params": [
+        {
+          "name": "pin",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "normalizeUsernameJid",
+      "file": "src/username/notification.js",
+      "line": 6,
+      "params": [
+        {
+          "name": "jid",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "parseUsernameNotification",
+      "file": "src/username/notification.js",
+      "line": 27,
+      "params": [
+        {
+          "name": "operation",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        },
+        {
+          "name": "data",
+          "ts_type": "unknown",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "unknown",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "end_state": "bindings"
+}
