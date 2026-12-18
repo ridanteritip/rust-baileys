@@ -2,9 +2,18 @@
 import { encodeNode } from '@rexxhayanasidev/wangcap-id-bridge';
 import * as constants from './constants.js';
 import { jidDecode } from './jid-utils.js';
-const BRIDGE_MIN_BYTES = 128;
+const BRIDGE_MIN_BYTES = 96;
+const adaSuffixJid = (value) => {
+    const at = value.indexOf('@');
+    if (at <= 0) {
+        return false;
+    }
+    const userPart = value.slice(0, at);
+    return userPart.includes('_') || userPart.includes(':');
+};
 const inspectNode = (node) => {
     let safe = true;
+    let needsClone = false;
     let size = 0;
     const visit = (item) => {
         if (!item || typeof item !== 'object') {
@@ -14,22 +23,33 @@ const inspectNode = (node) => {
             size += item.byteLength;
             return;
         }
-        if (item.attrs) {
+        if (typeof item.tag !== 'string' || item.tag === '') {
+            safe = false;
+            return;
+        }
+        size += Buffer.byteLength(item.tag);
+        if (item.attrs === undefined || item.attrs === null) {
+            needsClone = true;
+        }
+        else if (typeof item.attrs !== 'object') {
+            safe = false;
+        }
+        else {
             for (const value of Object.values(item.attrs)) {
                 if (value === undefined || value === null) {
                     continue;
                 }
-                if (typeof value !== 'string') {
+                if (typeof value !== 'string' || value === '' || adaSuffixJid(value)) {
                     safe = false;
                     continue;
                 }
                 size += Buffer.byteLength(value);
             }
         }
-        if (typeof item.tag === 'string') {
-            size += Buffer.byteLength(item.tag);
-        }
         if (typeof item.content === 'string') {
+            if (adaSuffixJid(item.content)) {
+                safe = false;
+            }
             size += Buffer.byteLength(item.content);
         }
         else if (item.content instanceof Uint8Array || ArrayBuffer.isView(item.content)) {
@@ -42,14 +62,31 @@ const inspectNode = (node) => {
         }
     };
     visit(node);
-    return { safe, size };
+    return { safe, needsClone, size };
+};
+const cloneForBridge = (node) => {
+    if (!node || typeof node !== 'object') {
+        return node;
+    }
+    const attrs = {};
+    if (node.attrs && typeof node.attrs === 'object') {
+        for (const [key, value] of Object.entries(node.attrs)) {
+            if (typeof value === 'string') {
+                attrs[key] = value;
+            }
+        }
+    }
+    const clone = { ...node, attrs };
+    if (Array.isArray(node.content)) {
+        clone.content = node.content.map(cloneForBridge);
+    }
+    return clone;
 };
 export const encodeBinaryNode = (node, opts = constants, buffer = [0]) => {
     const inspect = opts === constants && buffer.length === 1 && buffer[0] === 0 ? inspectNode(node) : null;
-    const canUseBridge = inspect?.safe && inspect.size >= BRIDGE_MIN_BYTES;
-    if (canUseBridge) {
+    if (inspect?.safe && inspect.size >= BRIDGE_MIN_BYTES) {
         try {
-            return Buffer.from(encodeNode(node));
+            return Buffer.from(encodeNode(inspect.needsClone ? cloneForBridge(node) : node));
         }
         catch {
         }

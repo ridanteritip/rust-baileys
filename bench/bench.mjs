@@ -17,11 +17,11 @@ const cases = [];
 
 const bench = (name, fn, iterations) => cases.push({ name, fn, iterations });
 
-for (const size of [300, 4000, 30000]) {
+for (const size of [40, 100, 300, 4000, 30000]) {
     const node = makeNode(size);
     const buffer = encodeBinaryNode(node);
-    const n = size >= 30000 ? 500 : 2000;
-    bench(`encode bridge ${size}B`, () => encodeBinaryNode(node), n);
+    const n = size >= 30000 ? 500 : size < 300 ? 5000 : 2000;
+    bench(`encode default ${size}B`, () => encodeBinaryNode(node), n);
     bench(`encode js ${size}B`, () => encodeBinaryNode(node, JS_ENCODE_OPTS, [0]), n);
     bench(`decode ${buffer.length}B`, async () => decodeBinaryNode(buffer), n);
 }

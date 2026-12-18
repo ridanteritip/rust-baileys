@@ -28,3 +28,35 @@ Catatan temuan:
 - `decodeNode` dari Wasm bridge + `toJSON()` juga tidak dipakai: decode inti 6 µs (mirip JS 7,7 µs) tapi `toJSON()` menambah 35–77 µs (serde_json → JSON → parse).
 - `src/WABinary/encode.js` jalur JS (node < 128 B atau attr non-string) = kandidat Fase 1 utama.
 - `proto Message` protobufjs sudah 2–3 µs → bukan kandidat.
+
+## Fase 1 — setelah encode diperluas ke bridge
+
+`npm run bench` (satu run, noise ±50% untuk ukuran kecil):
+
+| Kasus | µs/op |
+| --- | ---: |
+| encode default 40B | 15,3 |
+| encode js 40B | 8,7 |
+| encode default 100B | 19,7 |
+| encode js 100B | 11,7 |
+| encode default 300B | 13,1 |
+| encode js 300B | 21,2 |
+| encode default 4000B | 20,2 |
+| encode js 4000B | 141,6 |
+| encode default 30000B | 80,6 |
+| encode js 30000B | 958,7 |
+| decode 345B / 4045B / 30045B | 9,9 / 8,6 / 7,6 |
+| jidNormalizedUser | 0,39 per panggilan |
+| jidDecode | 0,40 per panggilan |
+
+- `BRIDGE_MIN_BYTES` 128 → **96**: ukur langsung (warmup, 20k iter) bridge kalah tipis di ≤64B
+  (rasio JS/bridge 0,84–0,97), imbang di 100B (1,05), menang di 128B+ (1,33–1,50).
+- Bridge punya perilaku beda dari encoder JS untuk: attr bernilai `''` (bridge skip, JS tulis),
+  JID dengan `_`/`:` di bagian user (bridge tulis mentah / pilih JID_PAIR beda), `tag: ''`
+  (bridge tidak melempar, JS melempar). `inspectNode` menandai `safe = false` untuk semua itu →
+  jalur JS (perilaku lama dipertahankan).
+- Node tanpa `attrs` di-clone jadi `attrs: {}` sebelum ke bridge (JS memperlakukan undefined
+  sama dengan kosong). Atribut non-string tetap memaksa jalur JS: encoder JS menghitungnya di
+  list size tapi tidak menulis bytes-nya (quirk, dipertahankan).
+- `test/encode-bridge-parity.test.js` — tabel kasus tepi + fuzz 300 node acak deterministik
+  (jalur default == jalur JS).
