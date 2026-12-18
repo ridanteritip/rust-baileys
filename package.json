@@ -34,6 +34,7 @@
     "test:pairing": "node ./script/testpairing.js",
     "build:rust": "node ./script/rustbuild.js",
     "test:rust": "cargo test --manifest-path native/Cargo.toml -p baileys-core",
+    "bench": "node bench/bench.mjs",
     "proto:update": "npm run sync:proto && npm run verify:proto && npm run verify:mex && npm run wa:update -- --apply --keep 2 && npm run update:version"
   },
   "engines": {
