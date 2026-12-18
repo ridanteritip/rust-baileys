@@ -11,8 +11,9 @@ crate-type = ["cdylib"]
 path = "src/lib.rs"
 
 [dependencies]
+indexmap = "2"
 baileys-core = { path = "../baileys-core" }
-napi = { version = "3", default-features = false, features = ["napi4"] }
+napi = { version = "3", default-features = false, features = ["napi4", "object_indexmap"] }
 napi-derive = "3"
 
 [build-dependencies]

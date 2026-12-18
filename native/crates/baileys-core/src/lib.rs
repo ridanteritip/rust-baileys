@@ -4,6 +4,9 @@
 //! Tahap awal: port `src/WABinary/jid-utils.js` (jid decode/encode/normalize).
 //! Modul ini sengaja tanpa dependensi supaya bisa diuji hanya dengan `cargo test`.
 
+pub mod tokens;
+pub mod wabinary;
+
 pub const S_WHATSAPP_NET: &str = "@s.whatsapp.net";
 
 pub const DOMAIN_WHATSAPP: u32 = 0;

@@ -60,3 +60,14 @@ Catatan temuan:
   list size tapi tidak menulis bytes-nya (quirk, dipertahankan).
 - `test/encode-bridge-parity.test.js` — tabel kasus tepi + fuzz 300 node acak deterministik
   (jalur default == jalur JS).
+
+## Fase 3 — decoder napi (dibatalkan, gate gagal)
+
+- Port `decodeDecompressedBinaryNode` → `native/crates/baileys-core/src/wabinary.rs` + tabel token
+  `tokens.rs` (dihasilkan dari `src/WABinary/constants.js`); binding napi `decodeBinaryNode`
+  (`BinaryNodeJs` via `#[napi(object)]`, `IndexMap`, `Either3<String, Buffer, Vec<BinaryNodeJs>>`).
+- Saat di-wire, `npm test` 250/250 lulus (paritas penuh).
+- Bench `bench/workload.mjs`: decode native **33,1 µs/op** vs JS **15,5 µs/op** → 1,8× lebih lambat.
+  Konversi objek lewat `#[napi(object)]` lebih mahal dari decoder JS V8. Hard gate (< 15,5 µs) gagal.
+- Wiring `src/WABinary/decode.js` di-revert; decoder + tes Rust (`cargo test`: 7 lulus) tetap di crate
+  sebagai referensi. Bridge `decodeNode + toJSON` juga kalah (39–64 µs vs JS 18,7 µs).
