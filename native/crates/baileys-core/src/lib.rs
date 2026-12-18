@@ -5,6 +5,8 @@
 //! Modul ini sengaja tanpa dependensi supaya bisa diuji hanya dengan `cargo test`.
 
 pub mod encode;
+pub mod jid_helpers;
+pub mod sniff;
 pub mod tokens;
 pub mod wabinary;
 
