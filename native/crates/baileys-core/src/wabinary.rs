@@ -318,17 +318,25 @@ mod tests {
     }
 
     fn attrs(node: &Node) -> Vec<(&str, &str)> {
-        node.attrs.iter().map(|(k, v)| (k.as_str(), v.as_str())).collect()
+        node.attrs
+            .iter()
+            .map(|(k, v)| (k.as_str(), v.as_str()))
+            .collect()
     }
 
     #[test]
     fn decodes_message_with_enc_child() {
-        let bytes = from_hex("f8081311faff036281110308fc0533454230580438f801f8061d5145044dfc03010203");
+        let bytes =
+            from_hex("f8081311faff036281110308fc0533454230580438f801f8061d5145044dfc03010203");
         let node = decode_decompressed(&bytes).expect("decode");
         assert_eq!(node.tag, "message");
         assert_eq!(
             attrs(&node),
-            vec![("to", "628111@s.whatsapp.net"), ("id", "3EB0X"), ("type", "text")]
+            vec![
+                ("to", "628111@s.whatsapp.net"),
+                ("id", "3EB0X"),
+                ("type", "text")
+            ]
         );
         let Content::Children(children) = &node.content else {
             panic!("expected children");
@@ -343,7 +351,10 @@ mod tests {
 
     #[test]
     fn rejects_short_and_invalid_input() {
-        assert_eq!(decode_decompressed(&[]).err().as_deref(), Some("end of stream"));
+        assert_eq!(
+            decode_decompressed(&[]).err().as_deref(),
+            Some("end of stream")
+        );
         assert_eq!(
             decode_decompressed(&[0xfc]).err().as_deref(),
             Some("invalid tag for list size: 252")

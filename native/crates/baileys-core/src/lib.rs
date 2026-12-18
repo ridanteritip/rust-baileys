@@ -4,6 +4,7 @@
 //! Tahap awal: port `src/WABinary/jid-utils.js` (jid decode/encode/normalize).
 //! Modul ini sengaja tanpa dependensi supaya bisa diuji hanya dengan `cargo test`.
 
+pub mod encode;
 pub mod tokens;
 pub mod wabinary;
 
@@ -55,7 +56,13 @@ pub fn jid_decode(jid: &str) -> Option<JidDecoded> {
     }
     let _ = agent;
 
-    let device = device_raw.and_then(|d| if d.is_empty() { None } else { d.parse::<u32>().ok() });
+    let device = device_raw.and_then(|d| {
+        if d.is_empty() {
+            None
+        } else {
+            d.parse::<u32>().ok()
+        }
+    });
 
     Some(JidDecoded {
         server: server.to_string(),
@@ -84,7 +91,11 @@ pub fn jid_encode(user: &str, server: &str, device: Option<u32>, agent: Option<u
 pub fn jid_normalized_user(jid: &str) -> String {
     match jid_decode(jid) {
         Some(d) => {
-            let server = if d.server == "c.us" { &S_WHATSAPP_NET[1..] } else { d.server.as_str() };
+            let server = if d.server == "c.us" {
+                &S_WHATSAPP_NET[1..]
+            } else {
+                d.server.as_str()
+            };
             jid_encode(&d.user, server, None, None)
         }
         None => String::new(),
@@ -116,13 +127,19 @@ mod tests {
     fn decode_lid_and_hosted() {
         assert_eq!(jid_decode("abc@lid").unwrap().domain_type, DOMAIN_LID);
         assert_eq!(jid_decode("abc@hosted").unwrap().domain_type, DOMAIN_HOSTED);
-        assert_eq!(jid_decode("abc@hosted.lid").unwrap().domain_type, DOMAIN_HOSTED_LID);
+        assert_eq!(
+            jid_decode("abc@hosted.lid").unwrap().domain_type,
+            DOMAIN_HOSTED_LID
+        );
         assert!(jid_decode("tanpa-at").is_none());
     }
 
     #[test]
     fn normalize_drops_device_and_maps_c_us() {
-        assert_eq!(jid_normalized_user("628111:5@s.whatsapp.net"), "628111@s.whatsapp.net");
+        assert_eq!(
+            jid_normalized_user("628111:5@s.whatsapp.net"),
+            "628111@s.whatsapp.net"
+        );
         assert_eq!(jid_normalized_user("628111@c.us"), "628111@s.whatsapp.net");
         assert_eq!(jid_normalized_user("777@lid"), "777@lid");
         assert_eq!(jid_normalized_user("bukan-jid"), "");
@@ -131,8 +148,14 @@ mod tests {
 
     #[test]
     fn encode_roundtrip() {
-        assert_eq!(jid_encode("628111", "s.whatsapp.net", Some(2), None), "628111:2@s.whatsapp.net");
-        assert_eq!(jid_encode("628111", "s.whatsapp.net", None, Some(1)), "628111_1@s.whatsapp.net");
+        assert_eq!(
+            jid_encode("628111", "s.whatsapp.net", Some(2), None),
+            "628111:2@s.whatsapp.net"
+        );
+        assert_eq!(
+            jid_encode("628111", "s.whatsapp.net", None, Some(1)),
+            "628111_1@s.whatsapp.net"
+        );
         assert_eq!(jid_encode("", "", None, None), "@lid");
     }
 }

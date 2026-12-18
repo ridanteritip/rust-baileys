@@ -2,6 +2,7 @@
 //! Fork credit: elaina-baileys by RexxHayanasi — https://github.com/rexxzyid/elaina-baileys — @rexxhayanasidev/elaina-baileys
 use napi_derive::napi;
 
+use baileys_core::encode::{Content as EncodeContent, EncodeNode};
 use baileys_core::wabinary::{Content, Node};
 use indexmap::IndexMap;
 use napi::bindgen_prelude::{Buffer, Either3};
@@ -18,7 +19,9 @@ fn node_to_js(node: Node) -> BinaryNodeJs {
         Content::None => None,
         Content::Text(text) => Some(Either3::A(text)),
         Content::Bytes(bytes) => Some(Either3::B(Buffer::from(bytes))),
-        Content::Children(children) => Some(Either3::C(children.into_iter().map(node_to_js).collect())),
+        Content::Children(children) => {
+            Some(Either3::C(children.into_iter().map(node_to_js).collect()))
+        }
     };
     BinaryNodeJs {
         tag: node.tag,
@@ -27,9 +30,34 @@ fn node_to_js(node: Node) -> BinaryNodeJs {
     }
 }
 
+fn from_js(node: BinaryNodeJs) -> EncodeNode {
+    let content = match node.content {
+        None => EncodeContent::None,
+        Some(Either3::A(text)) => EncodeContent::Text(text),
+        Some(Either3::B(buf)) => EncodeContent::Bytes(buf.to_vec()),
+        Some(Either3::C(children)) => {
+            EncodeContent::Children(children.into_iter().map(from_js).collect())
+        }
+    };
+    EncodeNode {
+        tag: node.tag,
+        attrs: node.attrs.into_iter().map(|(k, v)| (k, Some(v))).collect(),
+        content,
+    }
+}
+
+#[napi]
+pub fn encode_binary_node(node: BinaryNodeJs) -> napi::Result<Buffer> {
+    let node = from_js(node);
+    baileys_core::encode::encode_binary_node(&node)
+        .map(Buffer::from)
+        .map_err(napi::Error::from_reason)
+}
+
 #[napi]
 pub fn decode_binary_node(buf: Buffer) -> napi::Result<BinaryNodeJs> {
-    let node = baileys_core::wabinary::decode_decompressed(&buf).map_err(napi::Error::from_reason)?;
+    let node =
+        baileys_core::wabinary::decode_decompressed(&buf).map_err(napi::Error::from_reason)?;
     Ok(node_to_js(node))
 }
 
