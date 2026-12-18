@@ -289,8 +289,8 @@ test('biz list mengikuti tipe list dan lookup flow aman dari prototipe', async (
 });
 
 test('lookup browser aman dari properti prototipe', async () => {
-    const { sanitizeBrowser } = await import('../src/Socket/browser.js');
+    const { sanitizeBrowser, Browsers } = await import('../src/Socket/browser.js');
     const { getCompanionWebClientType, CompanionWebClientType } = await import('../src/auth/companion-reg.js');
-    assert.equal(sanitizeBrowser(['constructor', 'Chrome', undefined])[0], 'Ubuntu');
+    assert.equal(sanitizeBrowser(['constructor', 'Chrome', undefined])[0], Browsers.appropriate()[0]);
     assert.equal(getCompanionWebClientType(['Ubuntu', 'constructor']), CompanionWebClientType.OTHER_WEB_CLIENT);
 });
