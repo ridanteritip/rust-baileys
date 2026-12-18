@@ -99,6 +99,18 @@ export async function getMediaKeys(buffer, mediaType, info) {
     };
 }
 
+const resolveBinary = (override, fallback) => {
+    if (!override) {
+        return { command: fallback, prefix: [] };
+    }
+    if (/\.[cm]?js$/i.test(override)) {
+        return { command: process.execPath, prefix: [override] };
+    }
+    return { command: override, prefix: [] };
+};
+const ffmpegBinary = () => resolveBinary(process.env.RUST_BAILEYS_FFMPEG, 'ffmpeg');
+const ffprobeBinary = () => resolveBinary(process.env.RUST_BAILEYS_FFPROBE, 'ffprobe');
+
 const videoThumbArgs = (path, time, filter) => [
     '-loglevel', 'error',
     '-ss', String(time),
@@ -112,7 +124,8 @@ const videoThumbArgs = (path, time, filter) => [
     'pipe:1'
 ];
 const runFfmpegImagePipe = async (args) => {
-    const ffmpeg = spawn('ffmpeg', args, {
+    const { command, prefix } = ffmpegBinary();
+    const ffmpeg = spawn(command, [...prefix, ...args], {
         stdio: ['ignore', 'pipe', 'pipe']
     });
     let buffer = Buffer.alloc(0);
@@ -134,7 +147,9 @@ const runFfmpegImagePipe = async (args) => {
 const extractVideoThumbAtMaxEdge = (path, time, maxEdge) =>
     runFfmpegImagePipe(videoThumbArgs(path, time, `scale=${maxEdge}:${maxEdge}:force_original_aspect_ratio=decrease`));
 const probeVideo = async (path) => {
-    const ffprobe = spawn('ffprobe', [
+    const { command, prefix } = ffprobeBinary();
+    const ffprobe = spawn(command, [
+        ...prefix,
         '-v', 'error',
         '-select_streams', 'v:0',
         '-show_entries', 'stream=width,height,duration:format=duration',

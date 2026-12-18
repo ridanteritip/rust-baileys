@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createDecipheriv, createHash } from 'node:crypto';
 import { createServer } from 'node:http';
-import { chmod, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { proto } from '../WAProto/index.js';
@@ -258,11 +258,11 @@ test('wallpaper links work through theme, wallpaper, URL objects, and padded or 
 test('GIF and MP4 wallpapers are converted to a JPEG frame before encryption', async () => {
     const directory = await mkdtemp(join(tmpdir(), 'elaina-wallpaper-ffmpeg-'));
     const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46, 0x49, 0x46, 0xff, 0xd9]);
-    const ffmpegPath = join(directory, 'ffmpeg');
-    await writeFile(ffmpegPath, `#!${process.execPath}\nprocess.stdout.write(Buffer.from(${JSON.stringify([...jpeg])}));\n`);
-    await chmod(ffmpegPath, 0o755);
-    const previousPath = process.env.PATH;
-    process.env.PATH = `${directory}:${previousPath}`;
+    const ffmpegPath = join(directory, 'ffmpeg.mjs');
+    await writeFile(ffmpegPath, `process.stdout.write(Buffer.from(${JSON.stringify([...jpeg])}));
+`);
+    const previousFfmpeg = process.env.RUST_BAILEYS_FFMPEG;
+    process.env.RUST_BAILEYS_FFMPEG = ffmpegPath;
     const mp4 = Buffer.alloc(16);
     mp4.write('ftyp', 4, 'ascii');
     try {
@@ -279,14 +279,19 @@ test('GIF and MP4 wallpapers are converted to a JPEG frame before encryption', a
         }
     }
     finally {
-        process.env.PATH = previousPath;
+        if (previousFfmpeg === undefined) {
+            delete process.env.RUST_BAILEYS_FFMPEG;
+        }
+        else {
+            process.env.RUST_BAILEYS_FFMPEG = previousFfmpeg;
+        }
         await rm(directory, { recursive: true, force: true });
     }
 });
 
 test('GIF conversion reports a clean error when ffmpeg is unavailable', async () => {
     const directory = await mkdtemp(join(tmpdir(), 'elaina-empty-path-'));
-    const previousPath = process.env.PATH;
+    const previousFfmpeg = process.env.RUST_BAILEYS_FFMPEG;
     process.env.PATH = directory;
     try {
         await assert.rejects(prepareChatThemeMessages({ wallpaper: Buffer.from('GIF87a animated') }, {
@@ -297,7 +302,12 @@ test('GIF conversion reports a clean error when ffmpeg is unavailable', async ()
         }), /failed to convert GIF\/video wallpaper to JPEG/);
     }
     finally {
-        process.env.PATH = previousPath;
+        if (previousFfmpeg === undefined) {
+            delete process.env.RUST_BAILEYS_FFMPEG;
+        }
+        else {
+            process.env.RUST_BAILEYS_FFMPEG = previousFfmpeg;
+        }
         await rm(directory, { recursive: true, force: true });
     }
 });

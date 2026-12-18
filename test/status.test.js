@@ -735,13 +735,15 @@ test('status-audience', async () => {
 test('video status fills dimensions and seconds from the file', async () => {
     const { generateWAMessageContent } = await import('../src/messages/build.js');
     const tools = mkdtempSync(join(tmpdir(), 'elaina-video-probe-'));
-    const shim = (name, body) => writeFileSync(join(tools, name), `#!/bin/sh\n${body}\n`, { mode: 0o755 });
+    const shim = (name, body) => writeFileSync(join(tools, `${name}.mjs`), body);
 
-    shim('ffmpeg', "printf '\\377\\330\\377\\331'");
-    shim('ffprobe', "printf '%s' '{\"streams\":[{\"width\":1080,\"height\":1920,\"duration\":\"9.6\"}],\"format\":{\"duration\":\"9.6\"}}'");
+    shim('ffmpeg', 'process.stdout.write(Buffer.from([0xff, 0xd8, 0xff, 0xd9]));');
+    shim('ffprobe', 'process.stdout.write(JSON.stringify({streams:[{width:1080,height:1920,duration:"9.6"}],format:{duration:"9.6"}}));');
 
-    const originalPath = process.env.PATH;
-    process.env.PATH = tools + ':' + (originalPath || '');
+    const originalFfmpeg = process.env.RUST_BAILEYS_FFMPEG;
+    const originalFfprobe = process.env.RUST_BAILEYS_FFPROBE;
+    process.env.RUST_BAILEYS_FFMPEG = join(tools, 'ffmpeg.mjs');
+    process.env.RUST_BAILEYS_FFPROBE = join(tools, 'ffprobe.mjs');
     const options = {
         upload: async () => ({ mediaUrl: 'https://mmg.whatsapp.net/x', directPath: '/x' }),
         logger: { debug() {}, warn() {}, info() {} }
@@ -781,7 +783,10 @@ test('video status fills dimensions and seconds from the file', async () => {
         assert.equal(wireVideo.seconds, 10);
         assert.equal(wireVideo.contextInfo.isGroupStatus, true);
     } finally {
-        process.env.PATH = originalPath;
+        if (originalFfmpeg === undefined) delete process.env.RUST_BAILEYS_FFMPEG;
+        else process.env.RUST_BAILEYS_FFMPEG = originalFfmpeg;
+        if (originalFfprobe === undefined) delete process.env.RUST_BAILEYS_FFPROBE;
+        else process.env.RUST_BAILEYS_FFPROBE = originalFfprobe;
         rmSync(tools, { recursive: true, force: true });
     }
 });
