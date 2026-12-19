@@ -4,6 +4,7 @@
 //! Tahap awal: port `src/WABinary/jid-utils.js` (jid decode/encode/normalize).
 //! Modul ini sengaja tanpa dependensi supaya bisa diuji hanya dengan `cargo test`.
 
+pub mod audio_duration;
 pub mod encode;
 pub mod jid_helpers;
 pub mod sniff;

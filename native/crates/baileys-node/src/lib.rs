@@ -93,3 +93,8 @@ pub fn jid_encode(user: String, server: String, device: Option<u32>, agent: Opti
 pub fn core_version() -> String {
     env!("CARGO_PKG_VERSION").to_string()
 }
+
+#[napi]
+pub fn audio_duration(buf: Buffer) -> Option<f64> {
+    baileys_core::audio_duration::audio_duration(&buf)
+}
