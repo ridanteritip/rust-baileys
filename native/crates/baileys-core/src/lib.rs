@@ -7,6 +7,7 @@
 pub mod audio_duration;
 pub mod encode;
 pub mod jid_helpers;
+pub mod native_flow;
 pub mod sniff;
 pub mod tokens;
 pub mod wabinary;

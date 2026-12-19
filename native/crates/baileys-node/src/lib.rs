@@ -162,3 +162,36 @@ pub fn encode_wam(binary_info: serde_json::Value) -> napi::Result<Buffer> {
         .map(Buffer::from)
         .map_err(napi::Error::from_reason)
 }
+
+#[napi(object)]
+pub struct NativeFlowCheckJs {
+    pub ok: bool,
+    pub limit: u32,
+    pub problems: Vec<String>,
+    pub unsupported: Vec<String>,
+}
+
+#[napi]
+pub fn native_flow_name_by_button_name(name: String) -> Option<String> {
+    baileys_core::native_flow::get_native_flow_name_by_button_name(&name).map(str::to_string)
+}
+
+#[napi]
+pub fn is_web_supported_button_name(name: String) -> bool {
+    baileys_core::native_flow::is_web_supported_button_name(&name)
+}
+
+#[napi]
+pub fn check_native_flow_buttons(buttons: serde_json::Value) -> napi::Result<NativeFlowCheckJs> {
+    let array = buttons
+        .as_array()
+        .ok_or_else(|| napi::Error::from_reason("buttons must be an array"))?;
+    let names: Vec<Option<&str>> = array.iter().map(|item| item.as_str()).collect();
+    let check = baileys_core::native_flow::check_native_flow_buttons(&names);
+    Ok(NativeFlowCheckJs {
+        ok: check.ok,
+        limit: check.limit as u32,
+        problems: check.problems,
+        unsupported: check.unsupported,
+    })
+}
