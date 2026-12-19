@@ -1,5 +1,5 @@
 {
-  "name": "@ridanteritip/rust-baileys",
+  "name": "@ridan/rust-baileys",
   "version": "0.1.1",
   "description": "A fork of elaina-baileys undergoing a partial Rust rewrite for improved performance and memory safety while preserving MessageBuilder and interactive message support.",
   "main": "src/index.js",
