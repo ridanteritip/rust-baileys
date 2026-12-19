@@ -14,6 +14,7 @@ import { getBinaryNodeChild, getBinaryNodeChildBuffer, jidNormalizedUser } from 
 import { aesDecryptGCM, aesEncryptGCM, hkdf } from '../crypto/index.js';
 import { generateMessageIDV2 } from '../internal/generics.js';
 import { bufferSource, fileSource, newMp4BoxBudget, readAudioDuration, readMp4BoxData, readMp4Boxes, readMp4TimedHeader } from './audio-duration.js';
+import { nativeAddon } from '../native/addon.js';
 const getTmpFilesDirectory = () => tmpdir();
 let imageProcessingLibrary;
 export const getImageProcessingLibrary = async () => {
@@ -298,6 +299,10 @@ const readAudioDurationSafely = async (source) => {
 };
 export async function getAudioDuration(buffer) {
     if (Buffer.isBuffer(buffer)) {
+        const nativeDuration = nativeAddon?.audioDuration?.(buffer);
+        if (nativeDuration !== null && nativeDuration !== undefined) {
+            return nativeDuration;
+        }
         return readAudioDurationSafely(bufferSource(buffer));
     }
     if (typeof buffer === 'string') {
@@ -319,7 +324,12 @@ export async function getAudioDuration(buffer) {
         }
         chunks.push(data);
     }
-    return readAudioDurationSafely(bufferSource(Buffer.concat(chunks)));
+    const concatenated = Buffer.concat(chunks);
+    const nativeDuration = nativeAddon?.audioDuration?.(concatenated);
+    if (nativeDuration !== null && nativeDuration !== undefined) {
+        return nativeDuration;
+    }
+    return readAudioDurationSafely(bufferSource(concatenated));
 }
 export async function getVideoMetadata(filePath) {
     const file = await fs.open(filePath, 'r');
