@@ -12,8 +12,9 @@ path = "src/lib.rs"
 
 [dependencies]
 indexmap = "2"
+serde_json = { version = "1", features = ["preserve_order"] }
 baileys-core = { path = "../baileys-core" }
-napi = { version = "3", default-features = false, features = ["napi4", "object_indexmap"] }
+napi = { version = "3", default-features = false, features = ["napi4", "object_indexmap", "serde-json"] }
 napi-derive = "3"
 
 [build-dependencies]

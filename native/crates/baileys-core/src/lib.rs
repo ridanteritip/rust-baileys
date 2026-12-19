@@ -10,6 +10,8 @@ pub mod jid_helpers;
 pub mod sniff;
 pub mod tokens;
 pub mod wabinary;
+pub mod wam;
+pub mod wam_constants;
 
 pub const S_WHATSAPP_NET: &str = "@s.whatsapp.net";
 

@@ -98,3 +98,67 @@ pub fn core_version() -> String {
 pub fn audio_duration(buf: Buffer) -> Option<f64> {
     baileys_core::audio_duration::audio_duration(&buf)
 }
+
+use baileys_core::wam::{encode_wam as wam_encode_core, WamBinaryInfo, WamEvent, WamValue};
+
+fn wam_value_from_json(value: &serde_json::Value) -> Result<WamValue, String> {
+    Ok(match value {
+        serde_json::Value::Null => WamValue::Null,
+        serde_json::Value::Bool(flag) => WamValue::Bool(*flag),
+        serde_json::Value::Number(number) => {
+            WamValue::Num(number.as_f64().ok_or("number out of range")?)
+        }
+        serde_json::Value::String(text) => WamValue::Text(text.clone()),
+        _ => return Err("unsupported value".to_string()),
+    })
+}
+
+fn wam_fields_from_json(
+    value: Option<&serde_json::Value>,
+) -> Result<Vec<(String, WamValue)>, String> {
+    let Some(serde_json::Value::Object(map)) = value else {
+        return Ok(Vec::new());
+    };
+    map.iter()
+        .map(|(key, val)| Ok((key.clone(), wam_value_from_json(val)?)))
+        .collect()
+}
+
+fn wam_from_json(value: &serde_json::Value) -> Result<WamBinaryInfo, String> {
+    let protocol_version = value
+        .get("protocolVersion")
+        .and_then(|val| val.as_u64())
+        .ok_or("protocolVersion")? as u8;
+    let sequence = value
+        .get("sequence")
+        .and_then(|val| val.as_u64())
+        .ok_or("sequence")? as u16;
+    let events_json = value
+        .get("events")
+        .and_then(|val| val.as_array())
+        .ok_or("events")?;
+    let mut events = Vec::with_capacity(events_json.len());
+    for item in events_json {
+        let Some(entry) = item.as_object().and_then(|map| map.iter().next()) else {
+            return Err("event entry".to_string());
+        };
+        events.push(WamEvent {
+            name: entry.0.clone(),
+            props: wam_fields_from_json(entry.1.get("props"))?,
+            globals: wam_fields_from_json(entry.1.get("globals"))?,
+        });
+    }
+    Ok(WamBinaryInfo {
+        protocol_version,
+        sequence,
+        events,
+    })
+}
+
+#[napi]
+pub fn encode_wam(binary_info: serde_json::Value) -> napi::Result<Buffer> {
+    let info = wam_from_json(&binary_info).map_err(napi::Error::from_reason)?;
+    wam_encode_core(&info)
+        .map(Buffer::from)
+        .map_err(napi::Error::from_reason)
+}
