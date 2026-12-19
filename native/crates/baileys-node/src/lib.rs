@@ -195,3 +195,34 @@ pub fn check_native_flow_buttons(buttons: serde_json::Value) -> napi::Result<Nat
         unsupported: check.unsupported,
     })
 }
+
+#[napi(object)]
+pub struct VoiceWakeMatchJs {
+    pub phrase: String,
+    pub normalized_phrase: String,
+    pub normalized_transcript: String,
+}
+
+#[napi]
+pub fn normalize_voice_text(value: String) -> String {
+    baileys_core::voice::normalize_voice_text(&value)
+}
+
+#[napi]
+pub fn match_voice_wake_phrase(
+    transcript: String,
+    phrases: Vec<String>,
+) -> Option<VoiceWakeMatchJs> {
+    baileys_core::voice::match_voice_wake_phrase(&transcript, &phrases).map(|found| {
+        VoiceWakeMatchJs {
+            phrase: found.phrase,
+            normalized_phrase: found.normalized_phrase,
+            normalized_transcript: found.normalized_transcript,
+        }
+    })
+}
+
+#[napi]
+pub fn remove_voice_wake_phrase(transcript: String, wake_phrase: String) -> String {
+    baileys_core::voice::remove_voice_wake_phrase(&transcript, &wake_phrase)
+}

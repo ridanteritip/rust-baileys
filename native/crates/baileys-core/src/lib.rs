@@ -10,6 +10,7 @@ pub mod jid_helpers;
 pub mod native_flow;
 pub mod sniff;
 pub mod tokens;
+pub mod voice;
 pub mod wabinary;
 pub mod wam;
 pub mod wam_constants;

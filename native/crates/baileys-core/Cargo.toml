@@ -8,3 +8,7 @@ repository.workspace = true
 
 [lib]
 path = "src/lib.rs"
+
+[dependencies]
+regex = "1"
+unicode-normalization = "0.1"
