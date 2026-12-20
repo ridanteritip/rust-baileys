@@ -327,3 +327,84 @@ pub fn reduce_binary_node_to_dictionary(
     }
     Ok(serde_json::Value::Object(map))
 }
+
+use baileys_core::internal_generics as js_generics;
+
+#[napi]
+pub fn get_key_author(key: serde_json::Value, me_id: Option<String>) -> String {
+    js_generics::get_key_author(&key, &me_id.unwrap_or_else(|| "me".to_string()))
+}
+
+#[napi]
+pub fn is_string_null_or_empty(value: serde_json::Value) -> bool {
+    js_generics::is_string_null_or_empty(&value)
+}
+
+#[napi]
+pub fn unpad_random_max16(buffer: Buffer) -> napi::Result<Buffer> {
+    js_generics::unpad_random_max16(&buffer)
+        .map(Buffer::from)
+        .map_err(napi::Error::from_reason)
+}
+
+#[napi]
+pub fn encode_big_endian(value: f64, length: Option<u32>) -> Buffer {
+    Buffer::from(js_generics::encode_big_endian(
+        value,
+        length.unwrap_or(4) as usize,
+    ))
+}
+
+#[napi]
+pub fn unix_timestamp_seconds(millis: f64) -> i32 {
+    js_generics::unix_timestamp_seconds(millis)
+}
+
+#[napi]
+pub fn get_status_from_receipt_type(receipt_type: Option<String>) -> Option<u32> {
+    js_generics::get_status_from_receipt_type(receipt_type.as_deref())
+}
+
+#[napi]
+pub fn get_call_status_from_node(node: serde_json::Value) -> String {
+    let tag = node
+        .get("tag")
+        .and_then(|value| value.as_str())
+        .unwrap_or("");
+    let reason = node
+        .get("attrs")
+        .and_then(|attrs| attrs.get("reason"))
+        .and_then(|value| value.as_str());
+    js_generics::get_call_status_from_node(tag, reason).to_string()
+}
+
+#[napi]
+pub fn get_code_from_ws_error(error: serde_json::Value) -> i32 {
+    let message = error.get("message").and_then(|value| value.as_str());
+    let code = error.get("code").and_then(|value| value.as_str());
+    js_generics::get_code_from_ws_error(message, code)
+}
+
+#[napi]
+pub fn is_wa_business_platform(platform: String) -> bool {
+    js_generics::is_wa_business_platform(&platform)
+}
+
+#[napi]
+pub fn bytes_to_crockford(buffer: Buffer) -> String {
+    js_generics::bytes_to_crockford(&buffer)
+}
+
+#[napi]
+pub fn get_error_code_from_stream_error(
+    node: serde_json::Value,
+) -> napi::Result<serde_json::Value> {
+    let node = wb_node_from_json(&node).map_err(napi::Error::from_reason)?;
+    let (reason, status_code) = js_generics::get_error_code_from_stream_error(&node);
+    let status = if status_code.is_nan() {
+        serde_json::Value::Null
+    } else {
+        serde_json::json!(status_code)
+    };
+    Ok(serde_json::json!({ "reason": reason, "statusCode": status }))
+}
