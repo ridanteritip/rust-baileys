@@ -226,3 +226,104 @@ pub fn match_voice_wake_phrase(
 pub fn remove_voice_wake_phrase(transcript: String, wake_phrase: String) -> String {
     baileys_core::voice::remove_voice_wake_phrase(&transcript, &wake_phrase)
 }
+
+use baileys_core::node_utils as wb_utils;
+use baileys_core::wabinary::{Content as WbContent, Node as WbNode};
+
+fn wb_node_from_json(value: &serde_json::Value) -> Result<WbNode, String> {
+    let tag = value
+        .get("tag")
+        .and_then(|val| val.as_str())
+        .ok_or("node tag")?
+        .to_string();
+    let mut attrs = Vec::new();
+    if let Some(serde_json::Value::Object(map)) = value.get("attrs") {
+        for (key, val) in map {
+            let text = match val {
+                serde_json::Value::String(text) => text.clone(),
+                serde_json::Value::Null => continue,
+                other => other.to_string(),
+            };
+            attrs.push((key.clone(), text));
+        }
+    }
+    let content = match value.get("content") {
+        None | Some(serde_json::Value::Null) => WbContent::None,
+        Some(serde_json::Value::String(text)) => WbContent::Text(text.clone()),
+        Some(serde_json::Value::Array(items)) => {
+            if !items.is_empty() && items.iter().all(|item| item.is_number()) {
+                WbContent::Bytes(
+                    items
+                        .iter()
+                        .map(|item| item.as_u64().unwrap_or(0) as u8)
+                        .collect(),
+                )
+            } else {
+                let mut children = Vec::with_capacity(items.len());
+                for item in items {
+                    children.push(wb_node_from_json(item)?);
+                }
+                WbContent::Children(children)
+            }
+        }
+        _ => WbContent::None,
+    };
+    Ok(WbNode {
+        tag,
+        attrs,
+        content,
+    })
+}
+
+#[napi]
+pub fn binary_node_to_string(node: serde_json::Value, indent: Option<u32>) -> napi::Result<String> {
+    let node = wb_node_from_json(&node).map_err(napi::Error::from_reason)?;
+    Ok(wb_utils::binary_node_to_string(
+        &node,
+        indent.unwrap_or(0) as usize,
+    ))
+}
+
+#[napi]
+pub fn get_binary_node_child_string(
+    node: serde_json::Value,
+    child_tag: String,
+) -> napi::Result<Option<String>> {
+    let node = wb_node_from_json(&node).map_err(napi::Error::from_reason)?;
+    Ok(wb_utils::get_binary_node_child_string(&node, &child_tag))
+}
+
+#[napi]
+pub fn get_binary_node_child_uint(
+    node: serde_json::Value,
+    child_tag: String,
+    length: u32,
+) -> napi::Result<Option<f64>> {
+    let node = wb_node_from_json(&node).map_err(napi::Error::from_reason)?;
+    Ok(wb_utils::get_binary_node_child_uint(
+        &node,
+        &child_tag,
+        length as usize,
+    ))
+}
+
+#[napi]
+pub fn reduce_binary_node_to_dictionary(
+    node: serde_json::Value,
+    tag: String,
+) -> napi::Result<serde_json::Value> {
+    let node = wb_node_from_json(&node).map_err(napi::Error::from_reason)?;
+    let dict = wb_utils::reduce_binary_node_to_dictionary(&node, &tag);
+    let mut map = serde_json::Map::new();
+    for (key, value) in dict {
+        match value {
+            Some(value) => {
+                map.insert(key, serde_json::Value::String(value));
+            }
+            None => {
+                map.insert(key, serde_json::Value::Null);
+            }
+        }
+    }
+    Ok(serde_json::Value::Object(map))
+}
