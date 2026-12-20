@@ -1,6 +1,8 @@
 import { downloadContentFromMessage } from './wa-media.js';
 import { normalizeMessageContent } from '../messages/build.js';
 import { areJidsSameUser, isJidGroup, jidNormalizedUser } from '../WABinary/index.js';
+import { nativeAddon } from '../native/addon.js';
+import { normalizeVoiceTextJs } from './voice-text.js';
 
 const DEFAULT_MAX_DURATION = 60;
 const DEFAULT_MAX_BYTES = 16 * 1024 * 1024;
@@ -19,13 +21,11 @@ const streamToBuffer = async (stream, maxBytes) => {
     return Buffer.concat(chunks);
 };
 
-export const normalizeVoiceText = value => String(value ?? '')
-    .normalize('NFKD')
-    .replace(/\p{M}/gu, '')
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
+const nativeNormalizeVoiceText = nativeAddon?.normalizeVoiceText;
+
+export const normalizeVoiceText = nativeNormalizeVoiceText
+    ? value => nativeNormalizeVoiceText(String(value ?? ''))
+    : normalizeVoiceTextJs;
 
 export const matchVoiceWakePhrase = (transcript, phrases = []) => {
     const normalizedTranscript = normalizeVoiceText(transcript);

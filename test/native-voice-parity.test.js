@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { test } from 'node:test';
-import { matchVoiceWakePhrase, normalizeVoiceText, removeVoiceWakePhrase } from '../src/media/voice.js';
+import { matchVoiceWakePhrase, removeVoiceWakePhrase } from '../src/media/voice.js';
+import { normalizeVoiceTextJs } from '../src/media/voice-text.js';
 
 const require = createRequire(import.meta.url);
 const native = (() => {
@@ -20,7 +21,7 @@ const SAMPLES = [
 
 test('normalizeVoiceText native setara JS', { skip: !native }, () => {
     for (const entry of SAMPLES) {
-        assert.equal(native.normalizeVoiceText(entry), normalizeVoiceText(entry), entry);
+        assert.equal(native.normalizeVoiceText(entry), normalizeVoiceTextJs(entry), entry);
     }
 });
 
@@ -44,7 +45,7 @@ test('fuzz 400 string acak: voice text native sama dengan JS', { skip: !native }
     };
     for (let i = 0; i < 400; i++) {
         const text = randomText();
-        assert.equal(native.normalizeVoiceText(text), normalizeVoiceText(text), JSON.stringify(text));
+        assert.equal(native.normalizeVoiceText(text), normalizeVoiceTextJs(text), JSON.stringify(text));
         const phrase = randomText();
         assert.equal(native.removeVoiceWakePhrase(text, phrase), removeVoiceWakePhrase(text, phrase), `${JSON.stringify(text)} / ${JSON.stringify(phrase)}`);
         const phrases = [randomText(), randomText(), 'hey bot'];
