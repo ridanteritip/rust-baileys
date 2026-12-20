@@ -5,7 +5,7 @@ use napi_derive::napi;
 use baileys_core::encode::{Content as EncodeContent, EncodeNode};
 use baileys_core::wabinary::{Content, Node};
 use indexmap::IndexMap;
-use napi::bindgen_prelude::{Buffer, Either3};
+use napi::bindgen_prelude::{Buffer, Either, Either3};
 
 #[napi(object)]
 pub struct BinaryNodeJs {
@@ -407,4 +407,263 @@ pub fn get_error_code_from_stream_error(
         serde_json::json!(status_code)
     };
     Ok(serde_json::json!({ "reason": reason, "statusCode": status }))
+}
+
+use baileys_core::newsletter_status as ns;
+
+fn wb_node_to_json(node: &WbNode) -> serde_json::Value {
+    let mut object = serde_json::Map::new();
+    object.insert("tag".to_string(), node.tag.clone().into());
+    let mut attrs = serde_json::Map::new();
+    for (key, value) in &node.attrs {
+        attrs.insert(key.clone(), value.clone().into());
+    }
+    object.insert("attrs".to_string(), attrs.into());
+    match &node.content {
+        WbContent::None => {}
+        WbContent::Text(text) => {
+            object.insert("content".to_string(), text.clone().into());
+        }
+        WbContent::Bytes(bytes) => {
+            object.insert("content".to_string(), serde_json::json!(bytes));
+        }
+        WbContent::Children(children) => {
+            object.insert(
+                "content".to_string(),
+                children
+                    .iter()
+                    .map(wb_node_to_json)
+                    .collect::<Vec<_>>()
+                    .into(),
+            );
+        }
+    }
+    object.into()
+}
+
+fn json_insert_string(
+    map: &mut serde_json::Map<String, serde_json::Value>,
+    key: &str,
+    value: Option<String>,
+) {
+    if let Some(value) = value {
+        map.insert(key.to_string(), value.into());
+    }
+}
+
+fn json_insert_number(
+    map: &mut serde_json::Map<String, serde_json::Value>,
+    key: &str,
+    value: Option<f64>,
+) {
+    if let Some(value) = value {
+        map.insert(key.to_string(), serde_json::json!(value));
+    }
+}
+
+#[napi]
+pub fn to_newsletter_server_id(
+    value: serde_json::Value,
+    label: Option<String>,
+) -> napi::Result<String> {
+    ns::to_newsletter_server_id(&value, label.as_deref()).map_err(napi::Error::from_reason)
+}
+
+#[napi]
+pub fn parse_newsletter_status_ack(
+    node: serde_json::Value,
+    jid: Option<String>,
+    message_id: Option<String>,
+) -> napi::Result<serde_json::Value> {
+    let node = wb_node_from_json(&node).map_err(napi::Error::from_reason)?;
+    let ack = ns::parse_newsletter_status_ack(&node, jid.as_deref(), message_id.as_deref())
+        .map_err(napi::Error::from_reason)?;
+    let mut out = serde_json::Map::new();
+    json_insert_string(&mut out, "class", ack.class);
+    json_insert_string(&mut out, "from", ack.from);
+    json_insert_string(&mut out, "id", ack.id);
+    json_insert_number(&mut out, "t", ack.t);
+    json_insert_number(&mut out, "serverId", ack.server_id);
+    json_insert_string(&mut out, "edit", ack.edit);
+    json_insert_string(&mut out, "error", ack.error);
+    json_insert_number(&mut out, "applicationError", ack.application_error);
+    json_insert_number(&mut out, "backoff", ack.backoff);
+    Ok(out.into())
+}
+
+#[napi]
+pub fn build_newsletter_status_node(
+    options: serde_json::Value,
+    payload: Option<Either<Buffer, String>>,
+) -> napi::Result<serde_json::Value> {
+    let jid = options
+        .get("jid")
+        .and_then(|value| value.as_str())
+        .unwrap_or("");
+    let message_id = options
+        .get("messageId")
+        .and_then(|value| value.as_str())
+        .unwrap_or("");
+    let payload = match payload {
+        Some(Either::A(buffer)) => buffer.to_vec(),
+        Some(Either::B(_)) => {
+            return Err(napi::Error::from_reason(
+                "Newsletter status payload must be a Uint8Array".to_string(),
+            ));
+        }
+        None => {
+            return Err(napi::Error::from_reason(
+                "message path belum diport ke native; kirim payload".to_string(),
+            ));
+        }
+    };
+    let media_type = options.get("mediaType").and_then(|value| value.as_str());
+    let media_id = options.get("mediaId");
+    let media_handle = options.get("mediaHandle");
+    let parent_server_id = options.get("parentServerId");
+    let response_server_id = options.get("responseServerId");
+    let interaction_type = options
+        .get("interactionType")
+        .and_then(|value| value.as_str());
+    let ai_content = options
+        .get("aiContent")
+        .and_then(|value| value.as_bool())
+        .unwrap_or(false);
+
+    let node = ns::build_newsletter_status_node(&ns::StatusNodeOptions {
+        jid,
+        payload: &payload,
+        message_id,
+        media_type,
+        media_id,
+        media_handle,
+        parent_server_id,
+        response_server_id,
+        interaction_type,
+        ai_content,
+    })
+    .map_err(napi::Error::from_reason)?;
+    Ok(wb_node_to_json(&node))
+}
+
+#[napi]
+pub fn build_newsletter_status_reaction_node(
+    options: serde_json::Value,
+) -> napi::Result<serde_json::Value> {
+    let jid = options
+        .get("jid")
+        .and_then(|value| value.as_str())
+        .unwrap_or("");
+    let message_id = options
+        .get("messageId")
+        .and_then(|value| value.as_str())
+        .unwrap_or("");
+    let parent_server_id = options
+        .get("parentServerId")
+        .unwrap_or(&serde_json::Value::Null);
+    let reaction = options.get("reaction").and_then(|value| value.as_str());
+    let node =
+        ns::build_newsletter_status_reaction_node(jid, message_id, parent_server_id, reaction)
+            .map_err(napi::Error::from_reason)?;
+    Ok(wb_node_to_json(&node))
+}
+
+#[napi]
+pub fn build_newsletter_status_revoke_node(
+    options: serde_json::Value,
+) -> napi::Result<serde_json::Value> {
+    let jid = options
+        .get("jid")
+        .and_then(|value| value.as_str())
+        .unwrap_or("");
+    let status_id = options
+        .get("statusId")
+        .and_then(|value| value.as_str())
+        .unwrap_or("");
+    let node = ns::build_newsletter_status_revoke_node(jid, status_id)
+        .map_err(napi::Error::from_reason)?;
+    Ok(wb_node_to_json(&node))
+}
+
+fn status_node_to_json(status: &ns::StatusNode) -> serde_json::Value {
+    let mut out = serde_json::Map::new();
+    json_insert_string(&mut out, "id", status.id.clone());
+    json_insert_number(&mut out, "serverId", status.server_id);
+    json_insert_number(&mut out, "t", status.t);
+    out.insert("isSender".to_string(), status.is_sender.into());
+    json_insert_string(&mut out, "type", status.r#type.clone());
+    json_insert_string(&mut out, "edit", status.edit.clone());
+    json_insert_string(&mut out, "mediaType", status.media_type.clone());
+    json_insert_string(&mut out, "interactionType", status.interaction_type.clone());
+    json_insert_string(&mut out, "reaction", status.reaction.clone());
+    if let Some(profile) = &status.admin_profile {
+        let mut admin = serde_json::Map::new();
+        json_insert_string(&mut admin, "id", profile.id.clone());
+        json_insert_string(&mut admin, "name", profile.name.clone());
+        json_insert_string(&mut admin, "pictureId", profile.picture_id.clone());
+        json_insert_string(
+            &mut admin,
+            "pictureDirectPath",
+            profile.picture_direct_path.clone(),
+        );
+        out.insert("adminProfile".to_string(), admin.into());
+    }
+    out.insert(
+        "paidPartnership".to_string(),
+        status.paid_partnership.into(),
+    );
+    out.insert("aiContent".to_string(), status.ai_content.into());
+    json_insert_number(&mut out, "editTimestamp", status.edit_timestamp);
+    json_insert_number(&mut out, "originalTimestamp", status.original_timestamp);
+    if let Some(counts) = &status.reaction_counts {
+        let entries = counts
+            .iter()
+            .map(|entry| {
+                let mut item = serde_json::Map::new();
+                json_insert_string(&mut item, "code", entry.code.clone());
+                json_insert_number(&mut item, "count", entry.count);
+                serde_json::Value::Object(item)
+            })
+            .collect::<Vec<_>>();
+        out.insert("reactionCounts".to_string(), entries.into());
+    }
+    json_insert_number(&mut out, "viewsCount", status.views_count);
+    json_insert_number(&mut out, "responsesCount", status.responses_count);
+    out.into()
+}
+
+fn statuses_response_to_json(response: &ns::StatusesResponse) -> serde_json::Value {
+    let mut out = serde_json::Map::new();
+    json_insert_string(&mut out, "jid", response.jid.clone());
+    json_insert_number(&mut out, "t", response.t);
+    out.insert(
+        "statuses".to_string(),
+        response
+            .statuses
+            .iter()
+            .map(status_node_to_json)
+            .collect::<Vec<_>>()
+            .into(),
+    );
+    out.into()
+}
+
+#[napi]
+pub fn parse_newsletter_statuses_response(
+    node: serde_json::Value,
+) -> napi::Result<serde_json::Value> {
+    let node = wb_node_from_json(&node).map_err(napi::Error::from_reason)?;
+    let response =
+        ns::parse_newsletter_statuses_response(&node).map_err(napi::Error::from_reason)?;
+    Ok(statuses_response_to_json(&response))
+}
+
+#[napi]
+pub fn parse_newsletter_status_updates_response(
+    node: serde_json::Value,
+) -> napi::Result<serde_json::Value> {
+    let node = wb_node_from_json(&node).map_err(napi::Error::from_reason)?;
+    let response =
+        ns::parse_newsletter_status_updates_response(&node).map_err(napi::Error::from_reason)?;
+    Ok(statuses_response_to_json(&response))
 }

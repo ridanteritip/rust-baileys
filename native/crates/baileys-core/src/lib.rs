@@ -9,6 +9,7 @@ pub mod encode;
 pub mod internal_generics;
 pub mod jid_helpers;
 pub mod native_flow;
+pub mod newsletter_status;
 pub mod node_utils;
 pub mod sniff;
 pub mod tokens;
