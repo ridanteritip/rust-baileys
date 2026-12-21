@@ -169,6 +169,35 @@ export const makeEventBuffer = (logger, maxListeners = DEFAULT_MAX_EVENT_LISTENE
         isBuffering() {
             return isBuffering;
         },
+        getStats() {
+            const hitung = (objek) => (objek ? Object.keys(objek).length : 0);
+            return {
+                isBuffering,
+                bufferCount,
+                historyCache: historyCache.size,
+                pendingChatUpdates: pendingChatUpdates.size,
+                assignmentEvents: assignmentEvents.length,
+                absorbedMessageChanges: absorbedMessageChanges.size,
+                recoveredMessages: recoveredMessages.size,
+                historySets: {
+                    chats: hitung(data.historySets.chats),
+                    messages: hitung(data.historySets.messages),
+                    contacts: hitung(data.historySets.contacts)
+                },
+                chatUpserts: hitung(data.chatUpserts),
+                chatUpdates: hitung(data.chatUpdates),
+                chatDeletes: data.chatDeletes.size,
+                contactUpserts: hitung(data.contactUpserts),
+                contactUpdates: hitung(data.contactUpdates),
+                messageUpserts: hitung(data.messageUpserts),
+                messageUpdates: hitung(data.messageUpdates),
+                messageReactions: hitung(data.messageReactions),
+                messageDeletes: hitung(data.messageDeletes),
+                messageReceipts: hitung(data.messageReceipts),
+                groupUpdates: hitung(data.groupUpdates),
+                listeners: Object.fromEntries(ev.eventNames().map(nama => [String(nama), ev.listenerCount(nama)]))
+            };
+        },
         buffer,
         flush,
         createBufferedFunction(work) {

@@ -448,6 +448,7 @@
   "getBinaryNodeMessages",
   "getBizBinaryNode",
   "getBizNodeForMessage",
+  "getCacheStats",
   "getCallStatusFromNode",
   "getChatId",
   "getChatThemeExamples",
@@ -696,4 +697,4 @@
   "writeRandomPadMax16",
   "xmppPreKey",
   "xmppSignedPreKey"
-]
+]

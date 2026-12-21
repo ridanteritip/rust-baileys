@@ -576,6 +576,14 @@ export function makeLibSignalRepository(auth, logger, pnToLIDFunc) {
                 await auth.keys.set({ session: sessionUpdates });
             }, `delete-${jids.length}-sessions`);
         },
+        getCacheStats() {
+            const info = (cache) => ({ size: cache.size, max: cache.max, calculatedSize: cache.calculatedSize });
+            return {
+                lidMappings: info(lidMapping.mappingCache),
+                usernameMappings: info(usernameMapping.mappingCache),
+                migratedSessions: migratedSessionCache.size
+            };
+        },
         close() {
             migratedSessionCache.clear();
             lidMapping.close();
