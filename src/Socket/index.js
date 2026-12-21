@@ -14,6 +14,12 @@ const makeWASocket = (config) => {
         ...config
     };
     const sock = makeCommunitiesSocket(newConfig);
+    // Referensi cache yang hanya hidup di config, supaya getCacheStats bisa membacanya.
+    sock.cacheRefs = {
+        mediaCache: newConfig.mediaCache,
+        msgRetryCounterCache: newConfig.msgRetryCounterCache,
+        callOfferCache: newConfig.callOfferCache
+    };
     bindVoiceRecognition(sock, newConfig);
     const sendMessage = sock.sendMessage.bind(sock);
     sock.sendMessage = (jid, content, options = {}) => sendMessage(jid, prepareModernMessageContent(content), options);

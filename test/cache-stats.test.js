@@ -112,3 +112,21 @@ test('getCacheStats mengumpulkan cache socket dan extra', () => {
 
     ev.destroy();
 });
+
+test('getCacheStats aman untuk cache dari cacheRefs dan cache yang melempar error', () => {
+    const sock = {
+        ev: { getStats() { throw new Error('rusak'); } },
+        cacheRefs: {
+            mediaCache: { size: 11, max: 100 },
+            msgRetryCounterCache: { get size() { throw new Error('proxy mati'); } },
+            callOfferCache: new Map([['x', 1]])
+        },
+        signalRepository: { getCacheStats() { throw new Error('rusak'); } }
+    };
+    const hasil = getCacheStats(sock);
+    assert.equal(hasil.eventBuffer, null);
+    assert.deepEqual(hasil.caches.media, { size: 11, max: 100 });
+    assert.equal(hasil.caches.msgRetryCounter, null);
+    assert.deepEqual(hasil.caches.callOffer, { size: 1 });
+    assert.equal(hasil.caches.signalRepository, null);
+});

@@ -170,7 +170,9 @@ export const makeEventBuffer = (logger, maxListeners = DEFAULT_MAX_EVENT_LISTENE
             return isBuffering;
         },
         getStats() {
-            const hitung = (objek) => (objek ? Object.keys(objek).length : 0);
+            const hitung = (objek) => (objek && typeof objek === 'object' ? Object.keys(objek).length : 0);
+            const dataSkin = data || {};
+            const historySets = dataSkin.historySets || {};
             return {
                 isBuffering,
                 bufferCount,
@@ -180,21 +182,21 @@ export const makeEventBuffer = (logger, maxListeners = DEFAULT_MAX_EVENT_LISTENE
                 absorbedMessageChanges: absorbedMessageChanges.size,
                 recoveredMessages: recoveredMessages.size,
                 historySets: {
-                    chats: hitung(data.historySets.chats),
-                    messages: hitung(data.historySets.messages),
-                    contacts: hitung(data.historySets.contacts)
+                    chats: hitung(historySets.chats),
+                    messages: hitung(historySets.messages),
+                    contacts: hitung(historySets.contacts)
                 },
-                chatUpserts: hitung(data.chatUpserts),
-                chatUpdates: hitung(data.chatUpdates),
-                chatDeletes: data.chatDeletes.size,
-                contactUpserts: hitung(data.contactUpserts),
-                contactUpdates: hitung(data.contactUpdates),
-                messageUpserts: hitung(data.messageUpserts),
-                messageUpdates: hitung(data.messageUpdates),
-                messageReactions: hitung(data.messageReactions),
-                messageDeletes: hitung(data.messageDeletes),
-                messageReceipts: hitung(data.messageReceipts),
-                groupUpdates: hitung(data.groupUpdates),
+                chatUpserts: hitung(dataSkin.chatUpserts),
+                chatUpdates: hitung(dataSkin.chatUpdates),
+                chatDeletes: dataSkin.chatDeletes?.size ?? 0,
+                contactUpserts: hitung(dataSkin.contactUpserts),
+                contactUpdates: hitung(dataSkin.contactUpdates),
+                messageUpserts: hitung(dataSkin.messageUpserts),
+                messageUpdates: hitung(dataSkin.messageUpdates),
+                messageReactions: hitung(dataSkin.messageReactions),
+                messageDeletes: hitung(dataSkin.messageDeletes),
+                messageReceipts: hitung(dataSkin.messageReceipts),
+                groupUpdates: hitung(dataSkin.groupUpdates),
                 listeners: Object.fromEntries(ev.eventNames().map(nama => [String(nama), ev.listenerCount(nama)]))
             };
         },

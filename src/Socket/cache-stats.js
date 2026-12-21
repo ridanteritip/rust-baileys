@@ -18,19 +18,42 @@ const ukuran = (cache) => {
 
 const info = (cache) => {
     if (!cache) return null;
-    const hasil = { size: ukuran(cache) };
-    if (typeof cache.max === 'number') hasil.max = cache.max;
-    if (typeof cache.calculatedSize === 'number') hasil.calculatedSize = cache.calculatedSize;
-    return hasil;
+    try {
+        const hasil = { size: ukuran(cache) };
+        if (typeof cache.max === 'number') hasil.max = cache.max;
+        if (typeof cache.calculatedSize === 'number') hasil.calculatedSize = cache.calculatedSize;
+        return hasil;
+    } catch {
+        return null;
+    }
 };
 
 export const getCacheStats = (sock, extra = {}) => {
-    const ambil = (nama) => extra?.[nama] ?? sock?.[nama] ?? null;
+    const ambil = (nama) => extra?.[nama] ?? sock?.[nama] ?? sock?.cacheRefs?.[nama] ?? null;
     const ev = sock?.ev;
     const signal = sock?.signalRepository;
     const retry = sock?.messageRetryManager;
+    let eventBuffer = null;
+    try {
+        if (typeof ev?.getStats === 'function') eventBuffer = ev.getStats();
+    } catch {
+        eventBuffer = null;
+    }
+    let signalRepository = null;
+    if (signal) {
+        try {
+            signalRepository = typeof signal.getCacheStats === 'function'
+                ? signal.getCacheStats()
+                : {
+                    lidMappings: info(signal.lidMapping?.mappingCache),
+                    usernameMappings: info(signal.usernameMapping?.mappingCache)
+                };
+        } catch {
+            signalRepository = null;
+        }
+    }
     return {
-        eventBuffer: typeof ev?.getStats === 'function' ? ev.getStats() : null,
+        eventBuffer,
         caches: {
             placeholderResend: info(ambil('placeholderResendCache')),
             outboundResend: info(ambil('outboundResendCache')),
@@ -45,12 +68,7 @@ export const getCacheStats = (sock, extra = {}) => {
                 retryCounters: info(retry.retryCounters),
                 baseKeys: info(retry.baseKeys)
             } : null,
-            signalRepository: typeof signal?.getCacheStats === 'function'
-                ? signal.getCacheStats()
-                : signal ? {
-                    lidMappings: info(signal.lidMapping?.mappingCache),
-                    usernameMappings: info(signal.usernameMapping?.mappingCache)
-                } : null
+            signalRepository
         }
     };
 };
