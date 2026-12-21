@@ -703,10 +703,11 @@ export const makeMessagesSocket = (config) => {
                 const groupAddressingMode = additionalAttributes?.['addressing_mode'] || groupData?.addressingMode || 'lid';
                 const groupSenderIdentity = groupAddressingMode === 'lid' && meLid ? meLid : meId;
                 let toEncode = patched;
+                let inlineSenderKeyDistributionMessage;
                 if (config.inlineSenderKeyDistribution !== false && isGroup && !patched.senderKeyDistributionMessage) {
                     try {
                         if (await signalRepository.hasSenderKey({ group: destinationJid, meId: groupSenderIdentity })) {
-                            const inlineSkdm = await signalRepository.getSenderKeyDistributionMessage({
+                            inlineSenderKeyDistributionMessage = await signalRepository.getSenderKeyDistributionMessage({
                                 group: destinationJid,
                                 meId: groupSenderIdentity
                             });
@@ -714,7 +715,7 @@ export const makeMessagesSocket = (config) => {
                                 ...patched,
                                 senderKeyDistributionMessage: {
                                     groupId: destinationJid,
-                                    axolotlSenderKeyDistributionMessage: inlineSkdm
+                                    axolotlSenderKeyDistributionMessage: inlineSenderKeyDistributionMessage
                                 }
                             };
                         }
@@ -728,7 +729,8 @@ export const makeMessagesSocket = (config) => {
                 const { ciphertext, senderKeyDistributionMessage } = await signalRepository.encryptGroupMessage({
                     group: destinationJid,
                     data: bytes,
-                    meId: groupSenderIdentity
+                    meId: groupSenderIdentity,
+                    senderKeyDistributionMessage: inlineSenderKeyDistributionMessage
                 });
                 const senderKeyRecipients = pickSenderKeyRecipients(devices, senderKeyMap, {
                     force: !!participant,

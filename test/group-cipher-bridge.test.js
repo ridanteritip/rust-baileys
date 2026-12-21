@@ -156,3 +156,33 @@ test('getSenderKeyDistributionMessage memangkas senderMessageKeys milik sendiri 
     assert.equal(stored.getSenderKeyState().getSenderChainKey().getIteration(), 0);
     assert.equal(stored.getSenderKeyState().getStructure().senderMessageKeys.length, 0);
 });
+
+test('encryptGroupMessage memakai senderKeyDistributionMessage yang sudah dihitung tanpa load ulang', async () => {
+    const aliceAuth = makeAuth();
+    const bobAuth = makeAuth();
+    const aliceRepo = makeLibSignalRepository(aliceAuth, logger, async () => null);
+    const bobRepo = makeLibSignalRepository(bobAuth, logger, async () => null);
+    const skdm = await aliceRepo.getSenderKeyDistributionMessage({ group, meId: aliceJid });
+    await bobRepo.processSenderKeyDistributionMessage({
+        item: { groupId: group, axolotlSenderKeyDistributionMessage: skdm },
+        authorJid: aliceJid
+    });
+    let senderKeyReads = 0;
+    const getAsli = aliceAuth.keys.get;
+    aliceAuth.keys.get = async (type, ids) => {
+        if (type === 'sender-key') {
+            senderKeyReads++;
+        }
+        return getAsli(type, ids);
+    };
+    const { ciphertext, senderKeyDistributionMessage } = await aliceRepo.encryptGroupMessage({
+        group,
+        meId: aliceJid,
+        data: Buffer.from('pakai skdm jadi'),
+        senderKeyDistributionMessage: skdm
+    });
+    assert.equal(senderKeyReads, 1);
+    assert.deepEqual(Buffer.from(senderKeyDistributionMessage), Buffer.from(skdm));
+    const plain = await bobRepo.decryptGroupMessage({ group, authorJid: aliceJid, msg: ciphertext });
+    assert.equal(Buffer.from(plain).toString(), 'pakai skdm jadi');
+});

@@ -506,17 +506,22 @@ export function makeLibSignalRepository(auth, logger, pnToLIDFunc) {
                 });
             }, jid);
         },
-        async encryptGroupMessage({ group, meId, data }) {
+        async encryptGroupMessage({ group, meId, data, senderKeyDistributionMessage }) {
             return parsedKeys.transaction(async () => {
                 return tryRustGroup(async () => {
                     const senderName = jidToSignalSenderKeyName(group, meId);
-                    const skdm = await new RustGroupSessionBuilder(rustStorage).create(rustSenderKeyName(senderName));
+                    const skdm = senderKeyDistributionMessage
+                        ? Buffer.from(senderKeyDistributionMessage)
+                        : Buffer.from((await new RustGroupSessionBuilder(rustStorage).create(rustSenderKeyName(senderName))).serialize());
                     const ciphertext = await rustGroupCipher(senderName).encrypt(data);
-                    return { ciphertext: Buffer.from(ciphertext), senderKeyDistributionMessage: Buffer.from(skdm.serialize()) };
+                    return { ciphertext: Buffer.from(ciphertext), senderKeyDistributionMessage: skdm };
                 }, async () => {
-                    const { senderName, skdm } = await ensureSenderKeyAndCreateSkdm(group, meId);
+                    const senderName = jidToSignalSenderKeyName(group, meId);
+                    const skdm = senderKeyDistributionMessage
+                        ? senderKeyDistributionMessage
+                        : (await ensureSenderKeyAndCreateSkdm(group, meId)).skdm.serialize();
                     const ciphertext = await new GroupCipher(storage, senderName).encrypt(data);
-                    return { ciphertext, senderKeyDistributionMessage: skdm.serialize() };
+                    return { ciphertext, senderKeyDistributionMessage: skdm };
                 });
             }, group);
         },

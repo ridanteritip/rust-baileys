@@ -24,6 +24,7 @@ type EncryptGroupMessageOpts = {
     group: string;
     data: Uint8Array;
     meId: string;
+    senderKeyDistributionMessage?: Uint8Array;
 };
 type GetSenderKeyDistributionMessageOpts = {
     group: string;

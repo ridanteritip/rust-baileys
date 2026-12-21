@@ -18,10 +18,11 @@ export function makeLibSignalRepository(auth: any, logger: any, pnToLIDFunc: any
         jid: any;
         data: any;
     }): Promise<any>;
-    encryptGroupMessage({ group, meId, data }: {
+    encryptGroupMessage({ group, meId, data, senderKeyDistributionMessage }: {
         group: any;
         meId: any;
         data: any;
+        senderKeyDistributionMessage?: any;
     }): Promise<any>;
     getSenderKeyDistributionMessage({ group, meId }: {
         group: any;
