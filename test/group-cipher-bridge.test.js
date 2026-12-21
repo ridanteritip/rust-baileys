@@ -110,3 +110,49 @@ test('corrupt sender key record falls back without throwing storage format error
     const aliceRepo = makeLibSignalRepository(aliceAuth, logger, async () => null);
     await assert.rejects(() => aliceRepo.encryptGroupMessage({ group, meId: aliceJid, data: Buffer.from('x') }));
 });
+
+test('js group cipher encrypt memakai iterasi berikutnya tanpa menumpuk senderMessageKeys', async () => {
+    const aliceAuth = makeAuth();
+    const aliceJs = jsStorage(aliceAuth);
+    const name = senderName();
+    await new GroupSessionBuilder(aliceJs).create(name);
+    const record = await aliceJs.loadSenderKey(name);
+    record.getSenderKeyState().addSenderMessageKey({ getIteration: () => 0, getSeed: () => Buffer.alloc(32, 9) });
+    await aliceJs.storeSenderKey(name, record);
+    await new GroupCipher(aliceJs, name).encrypt(Buffer.from('halo'));
+    const stored = SenderKeyRecord.deserialize(aliceAuth.store.get('sender-key:' + name.toString()));
+    assert.equal(stored.getSenderKeyState().getSenderChainKey().getIteration(), 1);
+    assert.equal(stored.getSenderKeyState().getStructure().senderMessageKeys.length, 0);
+});
+
+test('encryptGroupMessage memangkas senderMessageKeys milik sendiri', async () => {
+    const aliceAuth = makeAuth();
+    aliceAuth.creds.me = { id: aliceJid };
+    const aliceJs = jsStorage(aliceAuth);
+    const name = senderName();
+    await new GroupSessionBuilder(aliceJs).create(name);
+    const record = await aliceJs.loadSenderKey(name);
+    record.getSenderKeyState().addSenderMessageKey({ getIteration: () => 0, getSeed: () => Buffer.alloc(32, 9) });
+    await aliceJs.storeSenderKey(name, record);
+    const aliceRepo = makeLibSignalRepository(aliceAuth, logger, async () => null);
+    await aliceRepo.encryptGroupMessage({ group, meId: aliceJid, data: Buffer.from('halo') });
+    const stored = SenderKeyRecord.deserialize(aliceAuth.store.get('sender-key:' + name.toString()));
+    assert.equal(stored.getSenderKeyState().getSenderChainKey().getIteration(), 1);
+    assert.equal(stored.getSenderKeyState().getStructure().senderMessageKeys.length, 0);
+});
+
+test('getSenderKeyDistributionMessage memangkas senderMessageKeys milik sendiri yang tersimpan', async () => {
+    const aliceAuth = makeAuth();
+    aliceAuth.creds.me = { id: aliceJid };
+    const aliceJs = jsStorage(aliceAuth);
+    const name = senderName();
+    await new GroupSessionBuilder(aliceJs).create(name);
+    const record = await aliceJs.loadSenderKey(name);
+    record.getSenderKeyState().addSenderMessageKey({ getIteration: () => 0, getSeed: () => Buffer.alloc(32, 9) });
+    await aliceJs.storeSenderKey(name, record);
+    const aliceRepo = makeLibSignalRepository(aliceAuth, logger, async () => null);
+    await aliceRepo.getSenderKeyDistributionMessage({ group, meId: aliceJid });
+    const stored = SenderKeyRecord.deserialize(aliceAuth.store.get('sender-key:' + name.toString()));
+    assert.equal(stored.getSenderKeyState().getSenderChainKey().getIteration(), 0);
+    assert.equal(stored.getSenderKeyState().getStructure().senderMessageKeys.length, 0);
+});

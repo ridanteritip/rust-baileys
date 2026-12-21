@@ -78,6 +78,9 @@ export class SenderKeyState {
         }
         return null;
     }
+    clearSenderMessageKeys() {
+        this.senderKeyStateStructure.senderMessageKeys = [];
+    }
     getStructure() {
         return this.senderKeyStateStructure;
     }

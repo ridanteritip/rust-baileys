@@ -262,10 +262,38 @@ const validateSnapshot = (snapshot) => {
     }
     return snapshot;
 };
+const buatPenandaSenderKeySendiri = (creds) => {
+    const idSendiri = new Set();
+    for (const id of [creds?.me?.id, creds?.me?.lid]) {
+        const user = id ? jidDecode(id)?.user : null;
+        if (user) {
+            idSendiri.add(user);
+        }
+    }
+    return (senderKeyName) => {
+        if (!idSendiri.size) {
+            return false;
+        }
+        const pengirim = String(senderKeyName).split('::')[1] || '';
+        const user = pengirim.match(/^\d+/)?.[0];
+        return Boolean(user && idSendiri.has(user));
+    };
+};
+const pangkasSenderMessageKeys = (record) => {
+    let dipangkas = false;
+    for (const state of record.senderKeyStates) {
+        if (state.getStructure().senderMessageKeys.length) {
+            state.clearSenderMessageKeys();
+            dipangkas = true;
+        }
+    }
+    return dipangkas;
+};
 export function makeLibSignalRepository(auth, logger, pnToLIDFunc) {
     const lidMapping = new LIDMappingStore(auth.keys, logger, pnToLIDFunc);
     const usernameMapping = new UsernameMappingStore(auth.keys, logger);
-    const storage = signalStorage(auth, lidMapping);
+    const senderKeySendiri = buatPenandaSenderKeySendiri(auth.creds);
+    const storage = signalStorage(auth, lidMapping, senderKeySendiri);
     const parsedKeys = auth.keys;
     const migratedSessionCache = new LRUCache({
         ttl: 3 * 24 * 60 * 60 * 1000,
@@ -277,7 +305,23 @@ export function makeLibSignalRepository(auth, logger, pnToLIDFunc) {
         storeSession: async () => {},
         loadSenderKey: async (keyId) => {
             const { [keyId]: key } = await auth.keys.get('sender-key', [keyId]);
-            return key ? new Uint8Array(key) : undefined;
+            if (!key) {
+                return undefined;
+            }
+            if (senderKeySendiri(keyId)) {
+                try {
+                    const record = SenderKeyRecord.deserialize(key);
+                    if (pangkasSenderMessageKeys(record)) {
+                        const bersih = Buffer.from(JSON.stringify(record.serialize()), 'utf-8');
+                        await auth.keys.set({ 'sender-key': { [keyId]: bersih } });
+                        return new Uint8Array(bersih);
+                    }
+                }
+                catch {
+                    // biarkan Rust melaporkan record yang korup
+                }
+            }
+            return new Uint8Array(key);
         },
         storeSenderKey: async (keyId, record) => {
             await auth.keys.set({ 'sender-key': { [keyId]: senderKeyRecordProtoToJson(record) } });
@@ -712,7 +756,7 @@ const jidToSignalProtocolAddress = (jid) => {
 const jidToSignalSenderKeyName = (group, user) => {
     return new SenderKeyName(group, jidToSignalProtocolAddress(user));
 };
-function signalStorage({ creds, keys }, lidMapping) {
+function signalStorage({ creds, keys }, lidMapping, senderKeySendiri = () => false) {
 
     const resolveLIDSignalAddress = async (id) => {
         if (id.includes('.')) {
@@ -798,7 +842,11 @@ function signalStorage({ creds, keys }, lidMapping) {
             const keyId = senderKeyName.toString();
             const { [keyId]: key } = await keys.get('sender-key', [keyId]);
             if (key) {
-                return SenderKeyRecord.deserialize(key);
+                const record = SenderKeyRecord.deserialize(key);
+                if (senderKeySendiri(keyId)) {
+                    pangkasSenderMessageKeys(record);
+                }
+                return record;
             }
             return new SenderKeyRecord();
         },

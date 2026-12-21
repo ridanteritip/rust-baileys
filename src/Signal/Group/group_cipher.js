@@ -15,8 +15,10 @@ export class GroupCipher {
         if (!senderKeyState) {
             throw new Error('No session to encrypt message');
         }
-        const iteration = senderKeyState.getSenderChainKey().getIteration();
-        const senderKey = this.getSenderKey(senderKeyState, iteration === 0 ? 0 : iteration + 1);
+        const senderChainKey = senderKeyState.getSenderChainKey();
+        const senderKey = senderChainKey.getSenderMessageKey();
+        senderKeyState.setSenderChainKey(senderChainKey.getNext());
+        senderKeyState.clearSenderMessageKeys();
         const ciphertext = await this.getCipherText(senderKey.getIv(), senderKey.getCipherKey(), paddedPlaintext);
         const senderKeyMessage = new SenderKeyMessage(senderKeyState.getKeyId(), senderKey.getIteration(), ciphertext, senderKeyState.getSigningKeyPrivate());
         await this.senderKeyStore.storeSenderKey(this.senderKeyName, record);
