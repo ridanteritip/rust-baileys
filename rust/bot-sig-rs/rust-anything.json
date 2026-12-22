@@ -1,0 +1,50 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/MessageBuilder/bot-signature.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "bot-sig-rs",
+  "exports": [
+    {
+      "name": "constructSignaturePayload",
+      "file": "src/MessageBuilder/bot-signature.js",
+      "line": 36,
+      "params": [
+        {
+          "name": "arg0",
+          "ts_type": "{\r\n    botFbid: string;\r\n    messageDigest: Buffer | Uint8Array;\r\n    version?: string;\r\n}",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "Buffer",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "loadBotSignatureRoot",
+      "file": "src/MessageBuilder/bot-signature.js",
+      "line": 29,
+      "reason": "uses `X509Certificate`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    },
+    {
+      "name": "isParsableCertificateChain",
+      "file": "src/MessageBuilder/bot-signature.js",
+      "line": 39,
+      "reason": "uses Node crypto X509Certificate"
+    },
+    {
+      "name": "verifyBotSignature",
+      "file": "src/MessageBuilder/bot-signature.js",
+      "line": 62,
+      "reason": "uses `X509Certificate`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    }
+  ],
+  "end_state": "bindings"
+}

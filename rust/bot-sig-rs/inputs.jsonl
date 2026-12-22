@@ -1,0 +1,4 @@
+{"fn":"constructSignaturePayload","args":[{"botFbid":"12345@bot","messageDigest":{"$bytes":[1,2,3]}}]}
+{"fn":"constructSignaturePayload","args":[{"botFbid":"12345@bot","messageDigest":"abc","version":"2"}]}
+{"fn":"constructSignaturePayload","args":[{"botFbid":12345,"messageDigest":{"$buffer":[4,5,6]}}]}
+{"fn":"constructSignaturePayload","args":[{"botFbid":"999@bot","messageDigest":{"$bytes":[]},"version":"10"}]}

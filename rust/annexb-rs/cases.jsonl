@@ -1,0 +1,808 @@
+{"fn":"nalType","args":[{"$bytes":[195,42,103,255,109]}],"ok":3,"post":true}
+{"fn":"nalType","args":[{"a":{"b":"c"}}],"ok":0,"post":true}
+{"fn":"nalType","args":[{"$bytes":[127,152,121,32,68]}],"ok":31,"post":true}
+{"fn":"nalType","args":[{"$bytes":[105,167,140]}],"ok":9,"post":true}
+{"fn":"nalType","args":[{"$bytes":[92]}],"ok":28,"post":true}
+{"fn":"nalType","args":[{"$bytes":[86]}],"ok":22,"post":true}
+{"fn":"nalType","args":[{"$bytes":[183,109]}],"ok":23,"post":true}
+{"fn":"nalType","args":[{"$bytes":[158,238,82,201,98]}],"ok":30,"post":true}
+{"fn":"nalType","args":[{"$bytes":[242,254,88,205]}],"ok":18,"post":true}
+{"fn":"nalType","args":[{"$bytes":[200,231,162,121]}],"ok":8,"post":true}
+{"fn":"nalType","args":[{"$bytes":[213,174,36]}],"ok":21,"post":true}
+{"fn":"nalType","args":[{"$bytes":[195]}],"ok":3,"post":true}
+{"fn":"nalType","args":[{"$bytes":[201,240,138]}],"ok":9,"post":true}
+{"fn":"nalType","args":[{"$bytes":[132,201,61,246]}],"ok":4,"post":true}
+{"fn":"nalType","args":[{"$bytes":[131,173]}],"ok":3,"post":true}
+{"fn":"nalType","args":[{"$bytes":[148,246,112,210]}],"ok":20,"post":true}
+{"fn":"nalType","args":[{"$bytes":[29]}],"ok":29,"post":true}
+{"fn":"nalType","args":[{"$bytes":[188]}],"ok":28,"post":true}
+{"fn":"nalType","args":[[]],"ok":0,"post":true}
+{"fn":"nalType","args":[{"$bytes":[]}],"ok":0,"post":true}
+{"fn":"nalType","args":[{"$bytes":[136,4,172,130,169]}],"ok":8,"post":true}
+{"fn":"nalType","args":[null],"error":"Cannot read properties of null (reading '0')","error_type":"TypeError","post":true}
+{"fn":"nalType","args":[{"$bytes":[105,62]}],"ok":9,"post":true}
+{"fn":"nalType","args":[{"$bytes":[84,89,67]}],"ok":20,"post":true}
+{"fn":"nalType","args":[{"$bytes":[166]}],"ok":6,"post":true}
+{"fn":"nalType","args":[{"$bytes":[176]}],"ok":16,"post":true}
+{"fn":"nalType","args":[{"$bytes":[216,125,153,230]}],"ok":24,"post":true}
+{"fn":"nalType","args":[{"$bytes":[114,69,25,90,101]}],"ok":18,"post":true}
+{"fn":"nalType","args":[true],"ok":0,"post":true}
+{"fn":"nalType","args":[{"$bytes":[114,90,92,147,144]}],"ok":18,"post":true}
+{"fn":"nalType","args":[{"$bytes":[55,189,210]}],"ok":23,"post":true}
+{"fn":"nalType","args":[["a",1]],"ok":0,"post":true}
+{"fn":"nalType","args":[{"$bytes":[143,4,110,229]}],"ok":15,"post":true}
+{"fn":"nalType","args":[{"$bytes":[190,77,43]}],"ok":30,"post":true}
+{"fn":"nalType","args":[{"$bytes":[88,224,120,39]}],"ok":24,"post":true}
+{"fn":"nalType","args":[{"$bytes":[9,180,128]}],"ok":9,"post":true}
+{"fn":"nalType","args":[{"$bytes":[70]}],"ok":6,"post":true}
+{"fn":"nalType","args":[{"$bytes":[248,31,102,211,199]}],"ok":24,"post":true}
+{"fn":"nalType","args":[{"$bytes":[30,58]}],"ok":30,"post":true}
+{"fn":"nalType","args":[{"$bytes":[198,229]}],"ok":6,"post":true}
+{"fn":"nalType","args":[{"$bytes":[81,172,130,118]}],"ok":17,"post":true}
+{"fn":"nalType","args":[{"$bytes":[91,123,149,100,8]}],"ok":27,"post":true}
+{"fn":"nalType","args":[{"$bytes":[24,5,159,190]}],"ok":24,"post":true}
+{"fn":"nalType","args":[{"$bytes":[162,138,230,195]}],"ok":2,"post":true}
+{"fn":"nalType","args":[{"$bytes":[1,21,72]}],"ok":1,"post":true}
+{"fn":"nalType","args":[{"$bytes":[222,209]}],"ok":30,"post":true}
+{"fn":"nalType","args":["x"],"ok":0,"post":true}
+{"fn":"nalType","args":[{"$bytes":[208,160,6,113,69]}],"ok":16,"post":true}
+{"fn":"nalType","args":[{"$bytes":[59,14,229]}],"ok":27,"post":true}
+{"fn":"nalType","args":[{"$bytes":[134,113]}],"ok":6,"post":true}
+{"fn":"nalType","args":[{"$bytes":[43]}],"ok":11,"post":true}
+{"fn":"nalType","args":[{"$bytes":[88,230,54,212]}],"ok":24,"post":true}
+{"fn":"nalType","args":[{"$bytes":[171,54,24,98]}],"ok":11,"post":true}
+{"fn":"nalType","args":[{"$bytes":[69,15,200,40,95]}],"ok":5,"post":true}
+{"fn":"nalType","args":[{"$bytes":[97,182,52]}],"ok":1,"post":true}
+{"fn":"nalType","args":[{"$bytes":[63,125,121,20]}],"ok":31,"post":true}
+{"fn":"nalType","args":[{"$bytes":[109,4,176]}],"ok":13,"post":true}
+{"fn":"nalType","args":[{"$bytes":[66,155,15,82,47]}],"ok":2,"post":true}
+{"fn":"nalType","args":[{"$bytes":[88,212,220,185]}],"ok":24,"post":true}
+{"fn":"nalType","args":[{"$bytes":[48,184,42,6]}],"ok":16,"post":true}
+{"fn":"nalType","args":[{"$bytes":[226,164,8]}],"ok":2,"post":true}
+{"fn":"nalType","args":[{"$bytes":[162,36]}],"ok":2,"post":true}
+{"fn":"nalType","args":[{"$bytes":[135,119,26,191]}],"ok":7,"post":true}
+{"fn":"nalType","args":[{"$bytes":[64,13]}],"ok":0,"post":true}
+{"fn":"nalType","args":[{"$bytes":[204,160,21,191]}],"ok":12,"post":true}
+{"fn":"nalType","args":[{"$bytes":[253,184]}],"ok":29,"post":true}
+{"fn":"nalType","args":[{}],"ok":0,"post":true}
+{"fn":"nalType","args":[{"$bytes":[55,161]}],"ok":23,"post":true}
+{"fn":"nalType","args":[{"$bytes":[202]}],"ok":10,"post":true}
+{"fn":"nalType","args":[{"$bytes":[206,25]}],"ok":14,"post":true}
+{"fn":"nalType","args":[{"$bytes":[225,95,100,204,199]}],"ok":1,"post":true}
+{"fn":"nalType","args":[{"$bytes":[239,92]}],"ok":15,"post":true}
+{"fn":"nalType","args":[{"$bytes":[240]}],"ok":16,"post":true}
+{"fn":"nalType","args":[{"$bytes":[231,194]}],"ok":7,"post":true}
+{"fn":"nalType","args":[{"$bytes":[181,202]}],"ok":21,"post":true}
+{"fn":"nalType","args":[{"$bytes":[242,55,189,135]}],"ok":18,"post":true}
+{"fn":"nalType","args":[{"$bytes":[170,0,207,209]}],"ok":10,"post":true}
+{"fn":"nalType","args":[{"a":"b"}],"ok":0,"post":true}
+{"fn":"nalType","args":[{"$bytes":[44,183]}],"ok":12,"post":true}
+{"fn":"nalType","args":[{"$bytes":[44,180,59]}],"ok":12,"post":true}
+{"fn":"nalType","args":[{"$bytes":[199,144]}],"ok":7,"post":true}
+{"fn":"nalType","args":[{"$bytes":[79]}],"ok":15,"post":true}
+{"fn":"nalType","args":[{"$bytes":[114,181,227,103,29]}],"ok":18,"post":true}
+{"fn":"nalType","args":[{"$bytes":[197,73,190,150,5]}],"ok":5,"post":true}
+{"fn":"nalType","args":[{"$bytes":[163,4,234,94,50]}],"ok":3,"post":true}
+{"fn":"nalType","args":[{"$bytes":[239,79]}],"ok":15,"post":true}
+{"fn":"nalType","args":[{"$bytes":[205]}],"ok":13,"post":true}
+{"fn":"nalType","args":[{"$bytes":[66,43,93,102,184]}],"ok":2,"post":true}
+{"fn":"nalType","args":[{"$bytes":[251,165,63]}],"ok":27,"post":true}
+{"fn":"nalType","args":[{"$bytes":[92,55]}],"ok":28,"post":true}
+{"fn":"nalType","args":[{"$bytes":[67]}],"ok":3,"post":true}
+{"fn":"nalType","args":[{"$bytes":[123,193]}],"ok":27,"post":true}
+{"fn":"nalType","args":[{"$bytes":[217,194]}],"ok":25,"post":true}
+{"fn":"nalType","args":[{"$bytes":[95,86,119,161]}],"ok":31,"post":true}
+{"fn":"nalType","args":[{"$bytes":[235,82,14]}],"ok":11,"post":true}
+{"fn":"nalType","args":[{"$bytes":[185,241,198]}],"ok":25,"post":true}
+{"fn":"nalType","args":[{"$bytes":[205,254,95,151,22]}],"ok":13,"post":true}
+{"fn":"nalType","args":[{"$bytes":[231,197]}],"ok":7,"post":true}
+{"fn":"nalType","args":[{"$bytes":[220,251,131,114]}],"ok":28,"post":true}
+{"fn":"nalType","args":[{"$bytes":[106,63,14]}],"ok":10,"post":true}
+{"fn":"nalType","args":[{"$bytes":[48,252,204,242,165]}],"ok":16,"post":true}
+{"fn":"nalType","args":[{"$bytes":[227,81,73,130,109]}],"ok":3,"post":true}
+{"fn":"nalType","args":[{"$bytes":[227,45,237,14]}],"ok":3,"post":true}
+{"fn":"nalType","args":[{"$bytes":[68,85,170]}],"ok":4,"post":true}
+{"fn":"nalType","args":[{"$bytes":[243,85,120,124]}],"ok":19,"post":true}
+{"fn":"nalType","args":[0],"ok":0,"post":true}
+{"fn":"nalType","args":[{"$bytes":[242,173,49]}],"ok":18,"post":true}
+{"fn":"nalType","args":[{"$bytes":[171]}],"ok":11,"post":true}
+{"fn":"nalType","args":[{"$bytes":[185,161,39,59,6]}],"ok":25,"post":true}
+{"fn":"nalType","args":[{"$bytes":[247,10,166,246]}],"ok":23,"post":true}
+{"fn":"nalType","args":[{"$bytes":[226]}],"ok":2,"post":true}
+{"fn":"nalType","args":[{"$bytes":[195,84,113]}],"ok":3,"post":true}
+{"fn":"nalType","args":[{"$bytes":[104,195,189,122]}],"ok":8,"post":true}
+{"fn":"nalType","args":[{"$bytes":[217]}],"ok":25,"post":true}
+{"fn":"nalType","args":[{"$bytes":[53,122,110,211]}],"ok":21,"post":true}
+{"fn":"nalType","args":[{"$bytes":[118]}],"ok":22,"post":true}
+{"fn":"nalType","args":[{"$bytes":[152,220]}],"ok":24,"post":true}
+{"fn":"nalType","args":[{"$bytes":[230,71,222,243]}],"ok":6,"post":true}
+{"fn":"nalType","args":[{"$bytes":[159]}],"ok":31,"post":true}
+{"fn":"nalType","args":[{"$bytes":[79,96,131,46,249]}],"ok":15,"post":true}
+{"fn":"nalType","args":[{"$bytes":[184,177]}],"ok":24,"post":true}
+{"fn":"nalType","args":[{"$bytes":[224,44]}],"ok":0,"post":true}
+{"fn":"nalType","args":[{"$bytes":[174,10,159]}],"ok":14,"post":true}
+{"fn":"nalType","args":[{"$bytes":[236,213,175,35,181]}],"ok":12,"post":true}
+{"fn":"nalType","args":[{"$bytes":[42]}],"ok":10,"post":true}
+{"fn":"nalType","args":[{"$bytes":[45,205,80,210,0]}],"ok":13,"post":true}
+{"fn":"nalType","args":[{"$bytes":[194,197]}],"ok":2,"post":true}
+{"fn":"nalType","args":[{"$bytes":[85,237,151,90,6]}],"ok":21,"post":true}
+{"fn":"nalType","args":[{"$bytes":[95]}],"ok":31,"post":true}
+{"fn":"nalType","args":[{"$bytes":[116,210,49,206,238]}],"ok":20,"post":true}
+{"fn":"nalType","args":[{"$bytes":[250]}],"ok":26,"post":true}
+{"fn":"nalType","args":[{"$bytes":[233,77]}],"ok":9,"post":true}
+{"fn":"nalType","args":[{"$bytes":[240,177,43,201,6]}],"ok":16,"post":true}
+{"fn":"nalType","args":[{"$bytes":[87,97]}],"ok":23,"post":true}
+{"fn":"nalType","args":[{"$bytes":[71,178,156,243,61]}],"ok":7,"post":true}
+{"fn":"nalType","args":[{"$bytes":[96,239,206,144,176]}],"ok":0,"post":true}
+{"fn":"nalType","args":[{"$bytes":[24,254,31]}],"ok":24,"post":true}
+{"fn":"nalType","args":[{"$bytes":[254,92,28,180,171]}],"ok":30,"post":true}
+{"fn":"nalType","args":[{"$bytes":[249,19,218,202]}],"ok":25,"post":true}
+{"fn":"nalType","args":[{"$bytes":[184,25,205,145,123]}],"ok":24,"post":true}
+{"fn":"nalType","args":[{"$bytes":[137,219]}],"ok":9,"post":true}
+{"fn":"nalType","args":[{"$bytes":[193,67,178,74,40]}],"ok":1,"post":true}
+{"fn":"nalType","args":[{"$bytes":[35]}],"ok":3,"post":true}
+{"fn":"nalType","args":[{"$bytes":[249]}],"ok":25,"post":true}
+{"fn":"nalType","args":[{"$bytes":[170,17,187]}],"ok":10,"post":true}
+{"fn":"nalType","args":[{"$bytes":[201,213,189,182]}],"ok":9,"post":true}
+{"fn":"nalType","args":[{"$bytes":[249,104,189,216]}],"ok":25,"post":true}
+{"fn":"nalType","args":[{"$bytes":[151,205]}],"ok":23,"post":true}
+{"fn":"nalType","args":[{"$bytes":[253,130,113]}],"ok":29,"post":true}
+{"fn":"nalType","args":[{"$bytes":[173,237]}],"ok":13,"post":true}
+{"fn":"nalType","args":[{"$bytes":[101,227,74,100]}],"ok":5,"post":true}
+{"fn":"nalType","args":[{"$bytes":[121,236,106,79,50]}],"ok":25,"post":true}
+{"fn":"nalType","args":[{"$bytes":[46,56,94]}],"ok":14,"post":true}
+{"fn":"nalType","args":[{"$bytes":[174]}],"ok":14,"post":true}
+{"fn":"nalType","args":[{"$bytes":[204,130,11]}],"ok":12,"post":true}
+{"fn":"nalType","args":[{"$bytes":[166,201,246]}],"ok":6,"post":true}
+{"fn":"nalType","args":[{"$bytes":[118,87]}],"ok":22,"post":true}
+{"fn":"nalType","args":[{"$bytes":[40,22,122]}],"ok":8,"post":true}
+{"fn":"nalType","args":[{"$bytes":[72,142]}],"ok":8,"post":true}
+{"fn":"nalType","args":[{"$bytes":[217,72]}],"ok":25,"post":true}
+{"fn":"nalType","args":[{"$bytes":[16,27,148,132,233]}],"ok":16,"post":true}
+{"fn":"nalType","args":[{"$bytes":[0,126,120,74,109]}],"ok":0,"post":true}
+{"fn":"nalType","args":[{"$bytes":[95,141]}],"ok":31,"post":true}
+{"fn":"nalType","args":[{"$bytes":[187,255,97]}],"ok":27,"post":true}
+{"fn":"nalType","args":[{"$bytes":[135,35,12,255]}],"ok":7,"post":true}
+{"fn":"nalType","args":[{"$bytes":[101,113,90,65]}],"ok":5,"post":true}
+{"fn":"nalType","args":[{"$bytes":[163,192,53]}],"ok":3,"post":true}
+{"fn":"nalType","args":[{"$bytes":[185,57,110]}],"ok":25,"post":true}
+{"fn":"nalType","args":[{"$bytes":[246,111,50,225,76]}],"ok":22,"post":true}
+{"fn":"nalType","args":[{"$bytes":[201,33]}],"ok":9,"post":true}
+{"fn":"nalType","args":[{"$bytes":[142,247]}],"ok":14,"post":true}
+{"fn":"nalType","args":[{"$bytes":[132,132,34,8,224]}],"ok":4,"post":true}
+{"fn":"nalType","args":[{"$bytes":[73,179,221,115,78]}],"ok":9,"post":true}
+{"fn":"nalType","args":[{"$bytes":[244,56,157,240]}],"ok":20,"post":true}
+{"fn":"nalType","args":[{"$bytes":[14,44,173,72,232]}],"ok":14,"post":true}
+{"fn":"nalType","args":[{"$bytes":[94,95]}],"ok":30,"post":true}
+{"fn":"nalType","args":[{"$bytes":[71,160,255]}],"ok":7,"post":true}
+{"fn":"nalType","args":[{"$bytes":[226,85,181]}],"ok":2,"post":true}
+{"fn":"nalType","args":[{"$bytes":[153,84]}],"ok":25,"post":true}
+{"fn":"nalType","args":[{"$bytes":[123]}],"ok":27,"post":true}
+{"fn":"nalType","args":[{"$bytes":[83,179,56]}],"ok":19,"post":true}
+{"fn":"nalType","args":[{"$bytes":[208,50,61,197]}],"ok":16,"post":true}
+{"fn":"nalType","args":[{"$bytes":[54]}],"ok":22,"post":true}
+{"fn":"nalType","args":[{"$bytes":[25,236,186,46,75]}],"ok":25,"post":true}
+{"fn":"nalType","args":[{"$bytes":[75]}],"ok":11,"post":true}
+{"fn":"nalType","args":[{"$bytes":[142,5]}],"ok":14,"post":true}
+{"fn":"nalType","args":[{"$bytes":[25,146,8,12]}],"ok":25,"post":true}
+{"fn":"nalType","args":[{"$bytes":[82,93,210,178,93]}],"ok":18,"post":true}
+{"fn":"nalType","args":[{"$bytes":[21,216,18]}],"ok":21,"post":true}
+{"fn":"nalType","args":[{"$bytes":[101]}],"ok":5,"post":true}
+{"fn":"nalType","args":[{"$bytes":[142,47]}],"ok":14,"post":true}
+{"fn":"nalType","args":[{"$bytes":[2,191,117,229,59]}],"ok":2,"post":true}
+{"fn":"nalType","args":[{"$bytes":[123,207,246,187]}],"ok":27,"post":true}
+{"fn":"nalType","args":[{"$bytes":[91,18,132,222]}],"ok":27,"post":true}
+{"fn":"nalType","args":[{"$bytes":[189]}],"ok":29,"post":true}
+{"fn":"nalType","args":[{"$bytes":[72,238,220]}],"ok":8,"post":true}
+{"fn":"nalType","args":[{"$bytes":[244,204,27]}],"ok":20,"post":true}
+{"fn":"nalType","args":[{"$bytes":[9,127]}],"ok":9,"post":true}
+{"fn":"nalType","args":[{"$bytes":[141,40,84,29,6]}],"ok":13,"post":true}
+{"fn":"nalType","args":[{"$bytes":[59,67]}],"ok":27,"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[88]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[true],"error":"The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received undefined","error_type":"TypeError","post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[218]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[160,123,44,35]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[245,43,143,10,33]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[136,4,22]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[98,117]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[152,47,89,175,175]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[4,6,27,246,120]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[173,25]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[163,159,76,200]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[75,255,161,245]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[68,26,48,226]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[252,4,174]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[115,241,38,69,30]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[172,112,128,84]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[13,202,29,32]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[241,175]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[237,8]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[140,95,158,16,53]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[110,169,6,145,191]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[221]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[26,71,135]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[80,207,123]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[194,145]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[133,172,136,51]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[29]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[208,87,140]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[234,144,137,110,192]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[[]],"error":"The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received undefined","error_type":"TypeError","post":true}
+{"fn":"splitNalUnits","args":[{"a":"b"}],"error":"The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received undefined","error_type":"TypeError","post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[250,129]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[195,54,0,212]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[139,110]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":["x"],"error":"The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received undefined","error_type":"TypeError","post":true}
+{"fn":"splitNalUnits","args":[["a",1]],"error":"The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received undefined","error_type":"TypeError","post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[159,18,63]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[205]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[134,205,201,118]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[102,36]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[0],"error":"The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received undefined","error_type":"TypeError","post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[175,233]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[56]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[166]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[10,38,165]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[86,232]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[129]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[87,52,40,195]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[72]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[112,103,86,167,158]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[106,88,1,129,222]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[79,22,238,128,195]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[55,50,240]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[null],"error":"Cannot read properties of null (reading 'buffer')","error_type":"TypeError","post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[227,205,230,154]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[243,100,184,89,252]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[224,152,89,134]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[211,182,31,74]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"a":{"b":"c"}}],"error":"The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received undefined","error_type":"TypeError","post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[198,16,26]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[145]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[217,253]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[215]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[237,157]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[52,134,249]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[64,104,5,209]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[132,174,147]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[46,151,90]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[77,249,60,184]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[103,9,19,201,223]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[248,180,206]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[97,101,92,98]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[11,16,252,156]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[150]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[149]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[123,22,116,3,81]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[166,144,234,212,7]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[87,92,191,198,27]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[133,105,13,197]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[235,12,208]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[212,178,112,40,193]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[30,5,26,52,155]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[107,253,72,243,67]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[244]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[70,63,104]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[38,122,230]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[149,239]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[171,77,115,164,53]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[94,136,105,242,28]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[43]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[88,30,209]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[148,12,43,156,92]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[41,28]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[221,232]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[20]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[125,42,138]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[201,47,19]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[1]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[111,160,11]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[193]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[137,185,165]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[92]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[247]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[21]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[176,109,116,51]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[30,217]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[142,78,152,233,208]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[7,44]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[122,254]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[244,78,246,118]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[250,248,210]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[34,161,189,24]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[236,149,18]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[167,109,108,123]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[26,97,240]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[8,185,144,175,239]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[52,52,174,150]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[199,150,230,129,155]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[10,102,23,43]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[189,255,41]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[81,246]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[240,242]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[88,16,16,78]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[235,239]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[16]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[108,58,149]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[41]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[72,138,74,170]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[229,96,252,48]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{}],"error":"The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Object. Received undefined","error_type":"TypeError","post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[149,9,31,148,48]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[211,86,206,157]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[121,203,193,52]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[227,170,84]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[93,62,136]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[228,91,23]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[172,235,155,67]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[206]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[166,255,4,38]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[1,125,131,166,213]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[67,254,24]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[34,134,22,139]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[189,173]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[152,60,15,24,103]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[236,193,111,103,219]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[229,116,235,137,184]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[128,9,51]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[25]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[177,189,0]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[4,114,252]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[71,117,242,160,85]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[99,165]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[157,227,176,46,198]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[204,153,195,4,96]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[239,179,59,249]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[24,229,114]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[36,135,89,122]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[42,186,143,245,117]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[190,87,96,109,201]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[217,184,210,134]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[242]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[164]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[149,139,188]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[202,194,225]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[216,235,63]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[172,234,226,62]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[191]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[150,7]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[37,79,94]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[200]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[175,159,218,141]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[218,248,244,36,224]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[176,91,231,238,159]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[231,12]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[165,153,77,208]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[226,133,104]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[252,226,93,41,139]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[145,118]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[254,19,128,28,51]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[237,50,98,129,10]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[223,221,59,84,185]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[50,105,186]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[85,125,237,49,165]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[79,149,249,89,226]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[11,133]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[98,175]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[105,182,12,100,55]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[124,5]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[237,96]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[225,240]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[45]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[6,215,160,212,248]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[114,48,79,215]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[144,187,237]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[221,199,234]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[127]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[59,27,38]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[243,129,220,9]}],"ok":[],"post":true}
+{"fn":"splitNalUnits","args":[{"$bytes":[96,51]}],"ok":[],"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[157,202]}]],"ok":{"$buffer":[0,0,0,1,157,202]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[23,230,11]},{"$bytes":[246,64,197]}]],"ok":{"$buffer":[0,0,0,1,23,230,11,0,0,0,1,246,64,197]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[88,81,252]}]],"ok":{"$buffer":[0,0,0,1,88,81,252]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[29,241,212,32,226]},{"$bytes":[217,53]}]],"ok":{"$buffer":[0,0,0,1,29,241,212,32,226,0,0,0,1,217,53]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[128,76,217,177]},{"$bytes":[141,124,190,158,232]}]],"ok":{"$buffer":[0,0,0,1,128,76,217,177,0,0,0,1,141,124,190,158,232]},"post":true}
+{"fn":"joinNalUnits","args":[[]],"ok":{"$buffer":[]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[244]},{"$bytes":[]},{"$bytes":[158,4,31,59]}]],"ok":{"$buffer":[0,0,0,1,244,0,0,0,1,0,0,0,1,158,4,31,59]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[180,19,8,171]}]],"ok":{"$buffer":[0,0,0,1,180,19,8,171]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[249,98]}]],"ok":{"$buffer":[0,0,0,1,249,98]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[38,240,27]},{"$bytes":[244,128,177,110]}]],"ok":{"$buffer":[0,0,0,1,38,240,27,0,0,0,1,244,128,177,110]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[246,120]},{"$bytes":[63,158]},{"$bytes":[]}]],"ok":{"$buffer":[0,0,0,1,246,120,0,0,0,1,63,158,0,0,0,1]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[241,130,37]},{"$bytes":[33]},{"$bytes":[35,146,4,99]}]],"ok":{"$buffer":[0,0,0,1,241,130,37,0,0,0,1,33,0,0,0,1,35,146,4,99]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[158,255,78]},{"$bytes":[]}]],"ok":{"$buffer":[0,0,0,1,158,255,78,0,0,0,1]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[217,190,185,44]},{"$bytes":[]},{"$bytes":[194,66,30,157]}]],"ok":{"$buffer":[0,0,0,1,217,190,185,44,0,0,0,1,0,0,0,1,194,66,30,157]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[80]}]],"ok":{"$buffer":[0,0,0,1,80]},"post":true}
+{"fn":"joinNalUnits","args":[{"a":"b"}],"error":"nals is not iterable","error_type":"TypeError","post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[]},{"$bytes":[]}]],"ok":{"$buffer":[0,0,0,1,0,0,0,1]},"post":true}
+{"fn":"joinNalUnits","args":[{}],"error":"nals is not iterable","error_type":"TypeError","post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[145,177,24]},{"$bytes":[24,28,6]},{"$bytes":[39,14,14]}]],"ok":{"$buffer":[0,0,0,1,145,177,24,0,0,0,1,24,28,6,0,0,0,1,39,14,14]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[44,108,6,173]},{"$bytes":[11,236,205,161]}]],"ok":{"$buffer":[0,0,0,1,44,108,6,173,0,0,0,1,11,236,205,161]},"post":true}
+{"fn":"joinNalUnits","args":[0],"error":"nals is not iterable","error_type":"TypeError","post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[130]},{"$bytes":[156,207]},{"$bytes":[149]}]],"ok":{"$buffer":[0,0,0,1,130,0,0,0,1,156,207,0,0,0,1,149]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[213,145,18]}]],"ok":{"$buffer":[0,0,0,1,213,145,18]},"post":true}
+{"fn":"joinNalUnits","args":[true],"error":"nals is not iterable","error_type":"TypeError","post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[48,108,120,247,137]},{"$bytes":[44,122]},{"$bytes":[4,173,35,69]}]],"ok":{"$buffer":[0,0,0,1,48,108,120,247,137,0,0,0,1,44,122,0,0,0,1,4,173,35,69]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[122,246,30,227]},{"$bytes":[92,154,132,244,184]}]],"ok":{"$buffer":[0,0,0,1,122,246,30,227,0,0,0,1,92,154,132,244,184]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[42,83,36]},{"$bytes":[5,56,36,144,169]}]],"ok":{"$buffer":[0,0,0,1,42,83,36,0,0,0,1,5,56,36,144,169]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[10,191,157,117]}]],"ok":{"$buffer":[0,0,0,1,10,191,157,117]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[37,204,26]}]],"ok":{"$buffer":[0,0,0,1,37,204,26]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[130,239]}]],"ok":{"$buffer":[0,0,0,1,130,239]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[179,238]}]],"ok":{"$buffer":[0,0,0,1,179,238]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[76,17]},{"$bytes":[60,147]},{"$bytes":[]}]],"ok":{"$buffer":[0,0,0,1,76,17,0,0,0,1,60,147,0,0,0,1]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[199,50]}]],"ok":{"$buffer":[0,0,0,1,199,50]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[93,203,33]}]],"ok":{"$buffer":[0,0,0,1,93,203,33]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[130,254,12,68,220]},{"$bytes":[164,152,132,22]}]],"ok":{"$buffer":[0,0,0,1,130,254,12,68,220,0,0,0,1,164,152,132,22]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[103,151,240,232]},{"$bytes":[]},{"$bytes":[60,159,91,96,119]}]],"ok":{"$buffer":[0,0,0,1,103,151,240,232,0,0,0,1,0,0,0,1,60,159,91,96,119]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[108,36,92,156,195]},{"$bytes":[36,254,17]},{"$bytes":[88,196,255,233,59]}]],"ok":{"$buffer":[0,0,0,1,108,36,92,156,195,0,0,0,1,36,254,17,0,0,0,1,88,196,255,233,59]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[3,176,13,104]},{"$bytes":[140]}]],"ok":{"$buffer":[0,0,0,1,3,176,13,104,0,0,0,1,140]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[231,168,5,197,130]},{"$bytes":[23,226,41,15,123]},{"$bytes":[5]}]],"ok":{"$buffer":[0,0,0,1,231,168,5,197,130,0,0,0,1,23,226,41,15,123,0,0,0,1,5]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[172,83]},{"$bytes":[]}]],"ok":{"$buffer":[0,0,0,1,172,83,0,0,0,1]},"post":true}
+{"fn":"joinNalUnits","args":["x"],"error":"The \"list[1]\" argument must be an instance of Buffer or Uint8Array. Received type string ('x')","error_type":"TypeError","post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[251]},{"$bytes":[76]},{"$bytes":[]}]],"ok":{"$buffer":[0,0,0,1,251,0,0,0,1,76,0,0,0,1]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[231]},{"$bytes":[35,250,174,143,245]},{"$bytes":[67,3,51,171]}]],"ok":{"$buffer":[0,0,0,1,231,0,0,0,1,35,250,174,143,245,0,0,0,1,67,3,51,171]},"post":true}
+{"fn":"joinNalUnits","args":[{"a":{"b":"c"}}],"error":"nals is not iterable","error_type":"TypeError","post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[40,102,155,27,15]},{"$bytes":[145,176]},{"$bytes":[]}]],"ok":{"$buffer":[0,0,0,1,40,102,155,27,15,0,0,0,1,145,176,0,0,0,1]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[193,67,182,252]},{"$bytes":[18,158,255,219]},{"$bytes":[]}]],"ok":{"$buffer":[0,0,0,1,193,67,182,252,0,0,0,1,18,158,255,219,0,0,0,1]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[126,56,206,111,53]}]],"ok":{"$buffer":[0,0,0,1,126,56,206,111,53]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[11,49]}]],"ok":{"$buffer":[0,0,0,1,11,49]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[143,25,212,165]}]],"ok":{"$buffer":[0,0,0,1,143,25,212,165]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[162,89,93]},{"$bytes":[16,220,109]}]],"ok":{"$buffer":[0,0,0,1,162,89,93,0,0,0,1,16,220,109]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[72,148,215]},{"$bytes":[168,206,179,98]}]],"ok":{"$buffer":[0,0,0,1,72,148,215,0,0,0,1,168,206,179,98]},"post":true}
+{"fn":"joinNalUnits","args":[null],"error":"nals is not iterable","error_type":"TypeError","post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[73,213,7,176,81]},{"$bytes":[140,19,158]}]],"ok":{"$buffer":[0,0,0,1,73,213,7,176,81,0,0,0,1,140,19,158]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[19,162,160,26]},{"$bytes":[]}]],"ok":{"$buffer":[0,0,0,1,19,162,160,26,0,0,0,1]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[]}]],"ok":{"$buffer":[0,0,0,1]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[197,97,104,180,77]},{"$bytes":[14,157]}]],"ok":{"$buffer":[0,0,0,1,197,97,104,180,77,0,0,0,1,14,157]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[60,218]}]],"ok":{"$buffer":[0,0,0,1,60,218]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[126,131]}]],"ok":{"$buffer":[0,0,0,1,126,131]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[155]}]],"ok":{"$buffer":[0,0,0,1,155]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[173,135,131]}]],"ok":{"$buffer":[0,0,0,1,173,135,131]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[245,185]},{"$bytes":[241,125,152,155]}]],"ok":{"$buffer":[0,0,0,1,245,185,0,0,0,1,241,125,152,155]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[163,142,179,18]},{"$bytes":[213]}]],"ok":{"$buffer":[0,0,0,1,163,142,179,18,0,0,0,1,213]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[173]},{"$bytes":[221,79,63]}]],"ok":{"$buffer":[0,0,0,1,173,0,0,0,1,221,79,63]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[]},{"$bytes":[37,168,170,108,114]},{"$bytes":[196,134]}]],"ok":{"$buffer":[0,0,0,1,0,0,0,1,37,168,170,108,114,0,0,0,1,196,134]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[212]}]],"ok":{"$buffer":[0,0,0,1,212]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[43,47,255]},{"$bytes":[215,137,170,126,140]},{"$bytes":[187,242,220,176,228]}]],"ok":{"$buffer":[0,0,0,1,43,47,255,0,0,0,1,215,137,170,126,140,0,0,0,1,187,242,220,176,228]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[107,211,167,178]},{"$bytes":[]},{"$bytes":[]}]],"ok":{"$buffer":[0,0,0,1,107,211,167,178,0,0,0,1,0,0,0,1]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[208]}]],"ok":{"$buffer":[0,0,0,1,208]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[154,200,138,227]},{"$bytes":[228]}]],"ok":{"$buffer":[0,0,0,1,154,200,138,227,0,0,0,1,228]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[246,208,90,216,183]}]],"ok":{"$buffer":[0,0,0,1,246,208,90,216,183]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[65,56]}]],"ok":{"$buffer":[0,0,0,1,65,56]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[204,47,233,249,117]},{"$bytes":[197,53,214]}]],"ok":{"$buffer":[0,0,0,1,204,47,233,249,117,0,0,0,1,197,53,214]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[64,28]},{"$bytes":[3,168,4]}]],"ok":{"$buffer":[0,0,0,1,64,28,0,0,0,1,3,168,4]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[70,17,70,64,209]}]],"ok":{"$buffer":[0,0,0,1,70,17,70,64,209]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[167,83]},{"$bytes":[228,58]}]],"ok":{"$buffer":[0,0,0,1,167,83,0,0,0,1,228,58]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[75,91,83,25]},{"$bytes":[120,239]}]],"ok":{"$buffer":[0,0,0,1,75,91,83,25,0,0,0,1,120,239]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[62,140,10,246]},{"$bytes":[150]},{"$bytes":[203,115,119,73,32]}]],"ok":{"$buffer":[0,0,0,1,62,140,10,246,0,0,0,1,150,0,0,0,1,203,115,119,73,32]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[233,10]},{"$bytes":[1,231]},{"$bytes":[]}]],"ok":{"$buffer":[0,0,0,1,233,10,0,0,0,1,1,231,0,0,0,1]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[97,239,104,186,5]}]],"ok":{"$buffer":[0,0,0,1,97,239,104,186,5]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[245,240,205,165,98]},{"$bytes":[175,217,104]}]],"ok":{"$buffer":[0,0,0,1,245,240,205,165,98,0,0,0,1,175,217,104]},"post":true}
+{"fn":"joinNalUnits","args":[["a",1]],"error":"The \"list[1]\" argument must be an instance of Buffer or Uint8Array. Received type string ('a')","error_type":"TypeError","post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[128]}]],"ok":{"$buffer":[0,0,0,1,128]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[87]},{"$bytes":[241,177,205]},{"$bytes":[144,243]}]],"ok":{"$buffer":[0,0,0,1,87,0,0,0,1,241,177,205,0,0,0,1,144,243]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[96,0]},{"$bytes":[121,112,181]}]],"ok":{"$buffer":[0,0,0,1,96,0,0,0,0,1,121,112,181]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[160]},{"$bytes":[115]},{"$bytes":[9,146,128,241,172]}]],"ok":{"$buffer":[0,0,0,1,160,0,0,0,1,115,0,0,0,1,9,146,128,241,172]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[236,153,168,129]},{"$bytes":[]},{"$bytes":[203,155,185,192,153]}]],"ok":{"$buffer":[0,0,0,1,236,153,168,129,0,0,0,1,0,0,0,1,203,155,185,192,153]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[79,187,227,108,160]},{"$bytes":[168,158,18,76]}]],"ok":{"$buffer":[0,0,0,1,79,187,227,108,160,0,0,0,1,168,158,18,76]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[154,89,73,50]},{"$bytes":[17,121,176,67]}]],"ok":{"$buffer":[0,0,0,1,154,89,73,50,0,0,0,1,17,121,176,67]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[137]},{"$bytes":[]}]],"ok":{"$buffer":[0,0,0,1,137,0,0,0,1]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[239,210,140,168]},{"$bytes":[]}]],"ok":{"$buffer":[0,0,0,1,239,210,140,168,0,0,0,1]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[127]},{"$bytes":[74,249,147,114]}]],"ok":{"$buffer":[0,0,0,1,127,0,0,0,1,74,249,147,114]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[166]},{"$bytes":[207,28]}]],"ok":{"$buffer":[0,0,0,1,166,0,0,0,1,207,28]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[215]},{"$bytes":[101,220,51,116]}]],"ok":{"$buffer":[0,0,0,1,215,0,0,0,1,101,220,51,116]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[244,231,44,197]},{"$bytes":[20]}]],"ok":{"$buffer":[0,0,0,1,244,231,44,197,0,0,0,1,20]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[134,251,204,161]}]],"ok":{"$buffer":[0,0,0,1,134,251,204,161]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[]},{"$bytes":[138,11,178,81,217]}]],"ok":{"$buffer":[0,0,0,1,0,0,0,1,138,11,178,81,217]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[237,92,250,136]}]],"ok":{"$buffer":[0,0,0,1,237,92,250,136]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[57,169,125,34,188]}]],"ok":{"$buffer":[0,0,0,1,57,169,125,34,188]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[]},{"$bytes":[247,121,19,95]},{"$bytes":[198,207,161]}]],"ok":{"$buffer":[0,0,0,1,0,0,0,1,247,121,19,95,0,0,0,1,198,207,161]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[94]},{"$bytes":[]}]],"ok":{"$buffer":[0,0,0,1,94,0,0,0,1]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[216,165,227,202,250]},{"$bytes":[251,103,26,46]}]],"ok":{"$buffer":[0,0,0,1,216,165,227,202,250,0,0,0,1,251,103,26,46]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[131,1]}]],"ok":{"$buffer":[0,0,0,1,131,1]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[4,1,76,63,219]},{"$bytes":[213,23,207]}]],"ok":{"$buffer":[0,0,0,1,4,1,76,63,219,0,0,0,1,213,23,207]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[135,137]}]],"ok":{"$buffer":[0,0,0,1,135,137]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[]},{"$bytes":[206,43]},{"$bytes":[57,149,159,197]}]],"ok":{"$buffer":[0,0,0,1,0,0,0,1,206,43,0,0,0,1,57,149,159,197]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[126]},{"$bytes":[2]}]],"ok":{"$buffer":[0,0,0,1,126,0,0,0,1,2]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[160,125,162]},{"$bytes":[82]},{"$bytes":[]}]],"ok":{"$buffer":[0,0,0,1,160,125,162,0,0,0,1,82,0,0,0,1]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[]},{"$bytes":[221,175,75]},{"$bytes":[242,128,44]}]],"ok":{"$buffer":[0,0,0,1,0,0,0,1,221,175,75,0,0,0,1,242,128,44]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[61]},{"$bytes":[85,240,38,70,91]}]],"ok":{"$buffer":[0,0,0,1,61,0,0,0,1,85,240,38,70,91]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[63,181,131,110]},{"$bytes":[134]},{"$bytes":[12,215,57,215,113]}]],"ok":{"$buffer":[0,0,0,1,63,181,131,110,0,0,0,1,134,0,0,0,1,12,215,57,215,113]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[60]},{"$bytes":[4,198,251]}]],"ok":{"$buffer":[0,0,0,1,60,0,0,0,1,4,198,251]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[105,120]}]],"ok":{"$buffer":[0,0,0,1,105,120]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[253,224,21,74]},{"$bytes":[205]}]],"ok":{"$buffer":[0,0,0,1,253,224,21,74,0,0,0,1,205]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[190,232,29,53,184]}]],"ok":{"$buffer":[0,0,0,1,190,232,29,53,184]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[157,92,73,66]}]],"ok":{"$buffer":[0,0,0,1,157,92,73,66]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[210,24,177,254,246]},{"$bytes":[18,35]},{"$bytes":[196]}]],"ok":{"$buffer":[0,0,0,1,210,24,177,254,246,0,0,0,1,18,35,0,0,0,1,196]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[83,0,157,182]},{"$bytes":[97]}]],"ok":{"$buffer":[0,0,0,1,83,0,157,182,0,0,0,1,97]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[115,0]},{"$bytes":[160]}]],"ok":{"$buffer":[0,0,0,1,115,0,0,0,0,1,160]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[243]},{"$bytes":[]}]],"ok":{"$buffer":[0,0,0,1,243,0,0,0,1]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[]},{"$bytes":[230,162,63,2,41]},{"$bytes":[]}]],"ok":{"$buffer":[0,0,0,1,0,0,0,1,230,162,63,2,41,0,0,0,1]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[249,124]},{"$bytes":[207,98,161]}]],"ok":{"$buffer":[0,0,0,1,249,124,0,0,0,1,207,98,161]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[151]}]],"ok":{"$buffer":[0,0,0,1,151]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[148,250]}]],"ok":{"$buffer":[0,0,0,1,148,250]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[220,21,117,185]}]],"ok":{"$buffer":[0,0,0,1,220,21,117,185]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[147,71,89,196,87]},{"$bytes":[]},{"$bytes":[]}]],"ok":{"$buffer":[0,0,0,1,147,71,89,196,87,0,0,0,1,0,0,0,1]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[20,50,183,66]},{"$bytes":[209,149,7]}]],"ok":{"$buffer":[0,0,0,1,20,50,183,66,0,0,0,1,209,149,7]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[168,119,75,168,10]}]],"ok":{"$buffer":[0,0,0,1,168,119,75,168,10]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[184,29,33]}]],"ok":{"$buffer":[0,0,0,1,184,29,33]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[112,151]}]],"ok":{"$buffer":[0,0,0,1,112,151]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[35,83,186,59,222]},{"$bytes":[113,245,98,85]},{"$bytes":[88,244,69]}]],"ok":{"$buffer":[0,0,0,1,35,83,186,59,222,0,0,0,1,113,245,98,85,0,0,0,1,88,244,69]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[29]},{"$bytes":[255,76,72]}]],"ok":{"$buffer":[0,0,0,1,29,0,0,0,1,255,76,72]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[5,80,124,227]},{"$bytes":[184,27]}]],"ok":{"$buffer":[0,0,0,1,5,80,124,227,0,0,0,1,184,27]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[62,104,15]},{"$bytes":[85]}]],"ok":{"$buffer":[0,0,0,1,62,104,15,0,0,0,1,85]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[126]}]],"ok":{"$buffer":[0,0,0,1,126]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[68,242,246,178,45]},{"$bytes":[246,108,67]}]],"ok":{"$buffer":[0,0,0,1,68,242,246,178,45,0,0,0,1,246,108,67]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[38,169]}]],"ok":{"$buffer":[0,0,0,1,38,169]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[159,108,159,255]},{"$bytes":[4]}]],"ok":{"$buffer":[0,0,0,1,159,108,159,255,0,0,0,1,4]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[116]},{"$bytes":[46,121]}]],"ok":{"$buffer":[0,0,0,1,116,0,0,0,1,46,121]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[236,204,88]},{"$bytes":[]}]],"ok":{"$buffer":[0,0,0,1,236,204,88,0,0,0,1]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[119,244,238,152]},{"$bytes":[21]},{"$bytes":[181,187,134]}]],"ok":{"$buffer":[0,0,0,1,119,244,238,152,0,0,0,1,21,0,0,0,1,181,187,134]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[246]},{"$bytes":[]}]],"ok":{"$buffer":[0,0,0,1,246,0,0,0,1]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[43]},{"$bytes":[146,167,97,164]},{"$bytes":[172,105]}]],"ok":{"$buffer":[0,0,0,1,43,0,0,0,1,146,167,97,164,0,0,0,1,172,105]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[253]},{"$bytes":[247,95]}]],"ok":{"$buffer":[0,0,0,1,253,0,0,0,1,247,95]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[]},{"$bytes":[52,138,73,217]},{"$bytes":[90,87,16]}]],"ok":{"$buffer":[0,0,0,1,0,0,0,1,52,138,73,217,0,0,0,1,90,87,16]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[250,84,17,236,82]},{"$bytes":[213,113]},{"$bytes":[92,133,160,175]}]],"ok":{"$buffer":[0,0,0,1,250,84,17,236,82,0,0,0,1,213,113,0,0,0,1,92,133,160,175]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[55,202,112,154,215]},{"$bytes":[16,233,1]}]],"ok":{"$buffer":[0,0,0,1,55,202,112,154,215,0,0,0,1,16,233,1]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[]},{"$bytes":[35,121,250,113,209]},{"$bytes":[]}]],"ok":{"$buffer":[0,0,0,1,0,0,0,1,35,121,250,113,209,0,0,0,1]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[163,15,80]}]],"ok":{"$buffer":[0,0,0,1,163,15,80]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[129,226]},{"$bytes":[64,215,27,21,97]}]],"ok":{"$buffer":[0,0,0,1,129,226,0,0,0,1,64,215,27,21,97]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[70,101,68,202]},{"$bytes":[156]}]],"ok":{"$buffer":[0,0,0,1,70,101,68,202,0,0,0,1,156]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[247,223,174,252,79]},{"$bytes":[129,30,3,99]},{"$bytes":[]}]],"ok":{"$buffer":[0,0,0,1,247,223,174,252,79,0,0,0,1,129,30,3,99,0,0,0,1]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[185,101,174,14,20]},{"$bytes":[20,101]},{"$bytes":[]}]],"ok":{"$buffer":[0,0,0,1,185,101,174,14,20,0,0,0,1,20,101,0,0,0,1]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[237]},{"$bytes":[203,52,249,96]}]],"ok":{"$buffer":[0,0,0,1,237,0,0,0,1,203,52,249,96]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[]},{"$bytes":[45,114,212]}]],"ok":{"$buffer":[0,0,0,1,0,0,0,1,45,114,212]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[99,89,176]},{"$bytes":[39]}]],"ok":{"$buffer":[0,0,0,1,99,89,176,0,0,0,1,39]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[]},{"$bytes":[178,101,131,144,77]},{"$bytes":[29]}]],"ok":{"$buffer":[0,0,0,1,0,0,0,1,178,101,131,144,77,0,0,0,1,29]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[2,213,2,41,8]},{"$bytes":[99,105,1,180]}]],"ok":{"$buffer":[0,0,0,1,2,213,2,41,8,0,0,0,1,99,105,1,180]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[93,60,67,243]}]],"ok":{"$buffer":[0,0,0,1,93,60,67,243]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[246,238,19]},{"$bytes":[151,164]},{"$bytes":[189,67,58,43]}]],"ok":{"$buffer":[0,0,0,1,246,238,19,0,0,0,1,151,164,0,0,0,1,189,67,58,43]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[]},{"$bytes":[158,105,1,154]}]],"ok":{"$buffer":[0,0,0,1,0,0,0,1,158,105,1,154]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[41,92,213]}]],"ok":{"$buffer":[0,0,0,1,41,92,213]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[222]},{"$bytes":[93]}]],"ok":{"$buffer":[0,0,0,1,222,0,0,0,1,93]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[217,143,138,45,176]},{"$bytes":[]},{"$bytes":[231,198,221,36]}]],"ok":{"$buffer":[0,0,0,1,217,143,138,45,176,0,0,0,1,0,0,0,1,231,198,221,36]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[136,190,190]},{"$bytes":[124,227]}]],"ok":{"$buffer":[0,0,0,1,136,190,190,0,0,0,1,124,227]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[139,76,244,166]},{"$bytes":[212,222]},{"$bytes":[142,38,98,110,17]}]],"ok":{"$buffer":[0,0,0,1,139,76,244,166,0,0,0,1,212,222,0,0,0,1,142,38,98,110,17]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[20,76,66]},{"$bytes":[]}]],"ok":{"$buffer":[0,0,0,1,20,76,66,0,0,0,1]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[20,75,249,46,203]},{"$bytes":[168,208,129,231,219]}]],"ok":{"$buffer":[0,0,0,1,20,75,249,46,203,0,0,0,1,168,208,129,231,219]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[47,77,252,146,208]}]],"ok":{"$buffer":[0,0,0,1,47,77,252,146,208]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[79,121,159]},{"$bytes":[122,108]}]],"ok":{"$buffer":[0,0,0,1,79,121,159,0,0,0,1,122,108]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[198,30]}]],"ok":{"$buffer":[0,0,0,1,198,30]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[45]}]],"ok":{"$buffer":[0,0,0,1,45]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[154,145,156,191]},{"$bytes":[92,222,157]}]],"ok":{"$buffer":[0,0,0,1,154,145,156,191,0,0,0,1,92,222,157]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[97,102]},{"$bytes":[147,75,119,6,242]}]],"ok":{"$buffer":[0,0,0,1,97,102,0,0,0,1,147,75,119,6,242]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[178,150]}]],"ok":{"$buffer":[0,0,0,1,178,150]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[188,112]},{"$bytes":[188,250,137,194,252]}]],"ok":{"$buffer":[0,0,0,1,188,112,0,0,0,1,188,250,137,194,252]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[207,134,237,199,60]},{"$bytes":[223]}]],"ok":{"$buffer":[0,0,0,1,207,134,237,199,60,0,0,0,1,223]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[]},{"$bytes":[76,58,67,240]},{"$bytes":[112,7]}]],"ok":{"$buffer":[0,0,0,1,0,0,0,1,76,58,67,240,0,0,0,1,112,7]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[173,222,1,182,45]}]],"ok":{"$buffer":[0,0,0,1,173,222,1,182,45]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[173,69,212,176,120]},{"$bytes":[119,214,213]},{"$bytes":[105,111,223]}]],"ok":{"$buffer":[0,0,0,1,173,69,212,176,120,0,0,0,1,119,214,213,0,0,0,1,105,111,223]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[146,248,106]},{"$bytes":[131,132,199]}]],"ok":{"$buffer":[0,0,0,1,146,248,106,0,0,0,1,131,132,199]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[]},{"$bytes":[190]},{"$bytes":[]}]],"ok":{"$buffer":[0,0,0,1,0,0,0,1,190,0,0,0,1]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[]},{"$bytes":[171,34,171,14]},{"$bytes":[201,69]}]],"ok":{"$buffer":[0,0,0,1,0,0,0,1,171,34,171,14,0,0,0,1,201,69]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[183,250,216,201]},{"$bytes":[85,162,109,255]}]],"ok":{"$buffer":[0,0,0,1,183,250,216,201,0,0,0,1,85,162,109,255]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[23,42]}]],"ok":{"$buffer":[0,0,0,1,23,42]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[62,43,255,43,184]}]],"ok":{"$buffer":[0,0,0,1,62,43,255,43,184]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[202,125]},{"$bytes":[133,162,64,127,125]},{"$bytes":[]}]],"ok":{"$buffer":[0,0,0,1,202,125,0,0,0,1,133,162,64,127,125,0,0,0,1]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[158,108,48,239]}]],"ok":{"$buffer":[0,0,0,1,158,108,48,239]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[25,238]},{"$bytes":[201,229,69]}]],"ok":{"$buffer":[0,0,0,1,25,238,0,0,0,1,201,229,69]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[227,122,69,36]},{"$bytes":[155,71,94]}]],"ok":{"$buffer":[0,0,0,1,227,122,69,36,0,0,0,1,155,71,94]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[136,49,169,7,243]}]],"ok":{"$buffer":[0,0,0,1,136,49,169,7,243]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[192]},{"$bytes":[112,36,147,141]}]],"ok":{"$buffer":[0,0,0,1,192,0,0,0,1,112,36,147,141]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[53,27,15]},{"$bytes":[179,38]}]],"ok":{"$buffer":[0,0,0,1,53,27,15,0,0,0,1,179,38]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[100,197]}]],"ok":{"$buffer":[0,0,0,1,100,197]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[57,193,21,248]},{"$bytes":[52,207]}]],"ok":{"$buffer":[0,0,0,1,57,193,21,248,0,0,0,1,52,207]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[245,213,112]},{"$bytes":[29,189,12]},{"$bytes":[133,222,180,29,244]}]],"ok":{"$buffer":[0,0,0,1,245,213,112,0,0,0,1,29,189,12,0,0,0,1,133,222,180,29,244]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[119,99,64]},{"$bytes":[178,84]},{"$bytes":[74,133,98]}]],"ok":{"$buffer":[0,0,0,1,119,99,64,0,0,0,1,178,84,0,0,0,1,74,133,98]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[138,163]}]],"ok":{"$buffer":[0,0,0,1,138,163]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[]},{"$bytes":[]},{"$bytes":[227,46,58]}]],"ok":{"$buffer":[0,0,0,1,0,0,0,1,0,0,0,1,227,46,58]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[194,76]},{"$bytes":[]}]],"ok":{"$buffer":[0,0,0,1,194,76,0,0,0,1]},"post":true}
+{"fn":"joinNalUnits","args":[[{"$bytes":[9,196,21,224,25]},{"$bytes":[95,110]}]],"ok":{"$buffer":[0,0,0,1,9,196,21,224,25,0,0,0,1,95,110]},"post":true}
+{"fn":"spsCodec","args":[{"$bytes":[24,41]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[111]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[175,174]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[213,169,22,175]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[117,208,87,92]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[199]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[33,86,124]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[59,39,166,252]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[198,113,22,9,61]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[170]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[165]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[81]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[29]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[213]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[43,244,117,72,88]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[180,122]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[184,42]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[63,156]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[200,40,55,94,189]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[54]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[246,103]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[233,196,87]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[239]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[205,86,183,176]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[206,231,150,31,65]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[168,46,139]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[112,11,194]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"a":"b"}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[127,145]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[12]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[0],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[true],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[114,108]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[134,253]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[156,137,69,214]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[67,75,84,149]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[40,47]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[230,36]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[175]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[108]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[179,144]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[234,164]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[200,235,40,101]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[24]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[2]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[157]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[104,26,181,158]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[170,137,243]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[155,191,32,149,96]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[23,167,103]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[145,86]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[113]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[37,11,29,92]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[null],"error":"Cannot read properties of null (reading '0')","error_type":"TypeError","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[201,52,102,32]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[31,59,229,46]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[130]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[38,61,147,150]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[254,188,228,82]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[182,57,176,214]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[90]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":["x"],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[85,7]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[211,176,233,182]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[248,222]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[[]],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[72,217,117]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[10,78,233]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[226,69,124]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[119,252,31,70]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[103]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[249,242,222]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[162,71,35,174]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[44]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[202,198]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[252,236,234,35]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[17,204,6,255,88]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[220,137,0,55]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[51,102]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[195,219,24,131,241]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[76,32,216]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[186,245,47,48]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[208,105,47,237,192]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[225,195,129,169]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[67,79]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[89,42,148,51,0]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[58]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[3,163,136,121,111]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[6]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[227,44,93]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[215]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[182]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[202,116,13,188]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[38]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[201,52,218,20,131]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[235,138,162]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[147,232]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"a":{"b":"c"}}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[172,154,138,92]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[146,201]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[18,235,1]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[222]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[47]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[189,234,244,13,244]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[240,122,136,119]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[173,62,242]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[148]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[130,211,249,16,160]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[163,74]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[218,156]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[183]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[139,105,215]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[73,53,69,70]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[210]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[17,205]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[253]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[132,152,133,232,145]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[178,176,75,47,72]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[238]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[14,69,128]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[3,132,167]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[183,1,133,167]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[254]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[230,226,18]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[80,119,144,130,49]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[82,231,244,188,216]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[223,252]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[224,198,36,164]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[32,156,161,229,171]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[140,86]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[90,125,9,77,185]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[166]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[134,85,6,106]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[["a",1]],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[187,211,40,44,165]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[172,75,20,6,69]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[50,43,179,25,212]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[6,52,120]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[6,10]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[185,43,4,138]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[85,136,12,114]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[7,83,57]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[135,55,48,148,255]}],"ok":{"profile":55,"constraints":48,"level":148,"codec":"avc1.373094"},"post":true}
+{"fn":"spsCodec","args":[{"$bytes":[8,68,34,71]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[82,166,106]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[153,113]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[154,216,165]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[15,206,123]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[253,199,93]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[205]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[68]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[177,197]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[90,154,255]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[250,134]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[14]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[232,32,175,240,227]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[207,202,74,207,69]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[112]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[213,192]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[239,95,27,85]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[245,165,19,134,30]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[70,118,161,176,249]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[54,0,169]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[21,17,55,237]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[27,124,140,107,227]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[74,144,178,147,66]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[82,184,246,92,157]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[67,215,53]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[175,189,15]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[204,46,186,229,20]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[76,108,122,17]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[202]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[1,18,106,251,155]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[139,192]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[162,107]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[60,54,94]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[181,45,50,78]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[101,147,17]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[217]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[29,143,168,196]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[132]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[229,149,254,78,51]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[103,1,144]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[58,94,228,187]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[142,122,113]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[78,175,15,14,161]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[162,208,76]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[61,146,184,128,144]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[38,65,41,171]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[232]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[93]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[136,92,16,61]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[206,51,203,100]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[210,156,139,236]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[32,1]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[230,110,192,174,175]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[126,0]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"spsCodec","args":[{"$bytes":[186]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true}
+{"fn":"nalType","args":[{"$bytes":[103,66,0,31]}],"ok":7,"post":true,"from":{"source":"inputs","line":1,"file":"rust/annexb-rs/inputs.jsonl"}}
+{"fn":"splitNalUnits","args":[{"$bytes":[0,0,0,1,103,66,0,31,0,0,1,104,206,0,0,0,1,101,136]}],"ok":[{"$buffer":[103,66,0,31]},{"$buffer":[104,206]},{"$buffer":[101,136]}],"post":true,"from":{"source":"inputs","line":2,"file":"rust/annexb-rs/inputs.jsonl"}}
+{"fn":"splitNalUnits","args":[{"$bytes":[12,34,0,0,0,1,103,66,0,31,0,0,0,0]}],"ok":[{"$buffer":[103,66,0,31]}],"post":true,"from":{"source":"inputs","line":3,"file":"rust/annexb-rs/inputs.jsonl"}}
+{"fn":"joinNalUnits","args":[[{"$bytes":[103,66,0,31]},{"$bytes":[104,206]}]],"ok":{"$buffer":[0,0,0,1,103,66,0,31,0,0,0,1,104,206]},"post":true,"from":{"source":"inputs","line":4,"file":"rust/annexb-rs/inputs.jsonl"}}
+{"fn":"spsCodec","args":[{"$bytes":[103,66,0,31]}],"ok":{"profile":66,"constraints":0,"level":31,"codec":"avc1.42001F"},"post":true,"from":{"source":"inputs","line":5,"file":"rust/annexb-rs/inputs.jsonl"}}
+{"fn":"spsCodec","args":[{"$bytes":[103,100,0,40]}],"ok":{"profile":100,"constraints":0,"level":40,"codec":"avc1.640028"},"post":true,"from":{"source":"inputs","line":6,"file":"rust/annexb-rs/inputs.jsonl"}}
+{"fn":"spsCodec","args":[{"$bytes":[103]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true,"from":{"source":"inputs","line":7,"file":"rust/annexb-rs/inputs.jsonl"}}
+{"fn":"spsCodec","args":[{"$bytes":[104,100,0,40]}],"error":"Not an SPS NAL unit","error_type":"Error","post":true,"from":{"source":"inputs","line":8,"file":"rust/annexb-rs/inputs.jsonl"}}

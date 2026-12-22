@@ -1,0 +1,98 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "src/Voip/baileys-voip/dist/annexb.js",
+  "language": "ts",
+  "kind": "napi",
+  "crate_name": "annexb-rs",
+  "exports": [
+    {
+      "name": "nalType",
+      "file": "src/Voip/baileys-voip/dist/annexb.js",
+      "line": 23,
+      "params": [
+        {
+          "name": "nal",
+          "ts_type": "Uint8Array",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "number",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "splitNalUnits",
+      "file": "src/Voip/baileys-voip/dist/annexb.js",
+      "line": 44,
+      "params": [
+        {
+          "name": "data",
+          "ts_type": "Uint8Array",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "Buffer[]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "joinNalUnits",
+      "file": "src/Voip/baileys-voip/dist/annexb.js",
+      "line": 59,
+      "params": [
+        {
+          "name": "nals",
+          "ts_type": "readonly Uint8Array[]",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "Buffer",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    },
+    {
+      "name": "spsCodec",
+      "file": "src/Voip/baileys-voip/dist/annexb.js",
+      "line": 190,
+      "params": [
+        {
+          "name": "sps",
+          "ts_type": "Uint8Array",
+          "optional": false,
+          "rest": false
+        }
+      ],
+      "returns": "{\r\n    profile: number;\r\n    constraints: number;\r\n    level: number;\r\n    codec: string;\r\n}",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false
+    }
+  ],
+  "classes": [],
+  "js_only": [
+    {
+      "name": "AnnexBSplitter",
+      "file": "src/Voip/baileys-voip/dist/annexb.js",
+      "line": 73,
+      "reason": "class: public field `pending`, public field `nalStart`, public field `scanFrom`, public field `current`, public field `currentHasSlice`, public field `sps`, public field `pps`, public field `repeatParameterSets`, public field `repeatParameterSets`"
+    },
+    {
+      "name": "splitAccessUnits",
+      "file": "src/Voip/baileys-voip/dist/annexb.js",
+      "line": 185,
+      "reason": "uses `AnnexBSplitterOptions`, a type the bridge cannot see through: a class or library type crosses as a plain JSON object"
+    }
+  ],
+  "end_state": "bindings"
+}
