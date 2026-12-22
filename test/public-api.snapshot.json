@@ -2,6 +2,7 @@
   "A2UI_BASIC_CATALOG",
   "A2UI_ROOT_ID",
   "A2UI_VERSION",
+  "ACCOUNT_FAILURE_REASON",
   "ACCOUNT_RESTRICTED_TEXT",
   "AIRich",
   "AIRichError",
@@ -309,6 +310,7 @@
   "botMediaMetadata",
   "botSourcesMetadata",
   "buildA2UISection",
+  "buildAccountStatus",
   "buildAckStanza",
   "buildAudioStickerMessage",
   "buildConditionalRevealMessage",
@@ -587,10 +589,13 @@
   "normalizeStickers",
   "normalizeUsernameJid",
   "normalizeVoiceText",
+  "parseAccountFailure",
   "parseAndInjectE2ESessions",
+  "parseNewChatMessageCap",
   "parseNewsletterStatusAck",
   "parseNewsletterStatusUpdatesResponse",
   "parseNewsletterStatusesResponse",
+  "parseReachoutTimelock",
   "parseUsernameNotification",
   "pickSenderKeyRecipients",
   "placeEntityItem",
@@ -697,4 +702,4 @@
   "writeRandomPadMax16",
   "xmppPreKey",
   "xmppSignedPreKey"
-]
+]

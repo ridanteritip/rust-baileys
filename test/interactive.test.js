@@ -63,7 +63,7 @@ test('interactive biz nodes name the flow of the first button', async () => {
             nativeFlow: { buttons: [{ type: 'cta_copy', text: 'Copy', code: 'SAVE10' }] }
         }
     });
-    assert.equal(getBizNodeForMessage(copy).content[0].content[0].attrs.name, 'cta_copy');
+    assert.deepEqual(getBizNodeForMessage(copy).content[0].content[0].attrs, { v: '2', name: 'cta_copy' });
     assert.equal(getBizBinaryNode(copy).content.find(node => node.tag === 'interactive').content[0].attrs.name, 'cta_copy');
 
     const mixed = await build({
@@ -77,7 +77,7 @@ test('interactive biz nodes name the flow of the first button', async () => {
             }
         }
     });
-    assert.equal(getBizNodeForMessage(mixed).content[0].content[0].attrs.name, 'mixed');
+    assert.deepEqual(getBizNodeForMessage(mixed).content[0].content[0].attrs, { v: '9', name: 'mixed' });
     assert.equal(getBizBinaryNode(mixed).content.find(node => node.tag === 'interactive').content[0].attrs.name, 'mixed');
 
     const mapped = await build({
@@ -100,7 +100,88 @@ test('interactive biz nodes name the flow of the first button', async () => {
             }
         }
     });
-    assert.equal(getBizNodeForMessage(unknown).content[0].content[0].attrs.name, 'mixed');
+    assert.deepEqual(getBizNodeForMessage(unknown).content[0].content[0].attrs, { v: '9', name: 'mixed' });
+
+    const quickReply = await build({
+        interactive: {
+            body: 'Pilih',
+            nativeFlow: { buttons: [{ type: 'quick_reply', id: 'yes', text: 'Yes' }] }
+        }
+    });
+    assert.deepEqual(getBizNodeForMessage(quickReply).content[0].content[0].attrs, { v: '9', name: 'mixed' });
+    assert.deepEqual(getBizBinaryNode(quickReply).content.find(node => node.tag === 'interactive').content[0].attrs, { v: '9', name: 'mixed' });
+});
+
+test('interactive native flow biz node memakai versi sesuai flow dan membuka wrapper', async () => {
+    const copy = await build({
+        interactive: {
+            body: 'Kode kamu',
+            nativeFlow: { buttons: [{ type: 'cta_copy', text: 'Copy', code: 'SAVE10' }] }
+        }
+    });
+    const copyAttrs = getBizBinaryNode(copy).content.find(node => node.tag === 'interactive').content[0].attrs;
+    assert.deepEqual(copyAttrs, { v: '2', name: 'cta_copy' });
+    const mapped = await build({
+        interactive: {
+            body: 'Bayar',
+            nativeFlow: { buttons: [{ name: 'review_and_pay' }] }
+        }
+    });
+    const mappedAttrs = getBizBinaryNode(mapped).content.find(node => node.tag === 'interactive').content[0].attrs;
+    assert.deepEqual(mappedAttrs, { v: '2', name: 'order_details' });
+    const quickReply = await build({
+        interactive: {
+            body: 'Pilih',
+            nativeFlow: { buttons: [{ type: 'quick_reply', id: 'yes', text: 'Yes' }] }
+        }
+    });
+    assert.deepEqual(
+        getBizBinaryNode(quickReply).content.find(node => node.tag === 'interactive').content[0].attrs,
+        { v: '9', name: 'mixed' }
+    );
+    const legacyLocation = getBizBinaryNode({
+        interactiveMessage: { nativeFlowMessage: { buttons: [{ name: 'send_location' }] } }
+    });
+    assert.deepEqual(
+        legacyLocation.content.find(node => node.tag === 'interactive').content[0].attrs,
+        { v: '2', name: 'send_location' }
+    );
+    const wrapped = { viewOnceMessage: { message: copy } };
+    assert.equal(shouldIncludeBizBinaryNode(wrapped), true);
+    assert.deepEqual(getBizNodeForMessage(wrapped).content[0].content[0].attrs, { v: '2', name: 'cta_copy' });
+    assert.deepEqual(
+        getBizBinaryNode(wrapped).content.find(node => node.tag === 'interactive').content[0].attrs,
+        { v: '2', name: 'cta_copy' }
+    );
+});
+
+test('biz node membawa atribut native_flow_name untuk kompatibilitas akun business', async () => {
+    const copy = await build({
+        interactive: {
+            body: 'Kode kamu',
+            nativeFlow: { buttons: [{ type: 'cta_copy', text: 'Copy', code: 'SAVE10' }] }
+        }
+    });
+    const bizAttrs = getBizBinaryNode(copy).attrs;
+    assert.equal(bizAttrs.native_flow_name, 'cta_copy');
+    assert.equal(bizAttrs.actual_actors, '2');
+    assert.equal(bizAttrs.host_storage, '2');
+    assert.ok(bizAttrs.privacy_mode_ts);
+    const mixed = await build({
+        interactive: {
+            body: 'Pilih',
+            nativeFlow: {
+                buttons: [
+                    { type: 'cta_copy', text: 'Copy', code: 'SAVE10' },
+                    { type: 'quick_reply', id: 'yes', text: 'Yes' }
+                ]
+            }
+        }
+    });
+    assert.equal(getBizBinaryNode(mixed).attrs.native_flow_name, 'mixed');
+    assert.equal(getBizNodeForMessage(copy).attrs.native_flow_name, 'cta_copy');
+    const template = getBizBinaryNode({ templateMessage: { hydratedTemplate: {} } });
+    assert.equal(template.attrs.native_flow_name, 'mixed');
 });
 
 test('interactive single_select keeps sections and rejects empty ones', async () => {

@@ -61,3 +61,10 @@ For issues specific to this **Rust rewrite fork**, please open an issue in [this
     <img src="https://img.shields.io/badge/GitHub-ridanteritip-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
   </a>
 </p>
+
+## Contributors
+
+Maintainer: [RexxHayanasi](https://github.com/rexxzyid)
+
+- [@ProScripter123](https://github.com/ProScripter123) - Contributor
+- [@ValdazGT](https://github.com/ValdazGT) - Contributor

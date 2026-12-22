@@ -796,6 +796,11 @@ export const downloadEncryptedContent = async (downloadUrl, { cipherKey, iv, mac
             : {}),
         Origin: DEFAULT_ORIGIN
     };
+    for (const name of Object.keys(headers)) {
+        if (name.toLowerCase() === 'range') {
+            delete headers[name];
+        }
+    }
     if (startChunk || endChunk) {
         headers.Range = `bytes=${startChunk}-`;
         if (endChunk) {
@@ -833,9 +838,9 @@ export const downloadEncryptedContent = async (downloadUrl, { cipherKey, iv, mac
     }
     let remainingBytes = Buffer.from([]);
     let macHoldback = Buffer.from([]);
-    const hasRangeHeader = Object.keys(headers).some(name => name.toLowerCase() === 'range');
-    const verifyMac = Boolean(macKey && !startByte && !endByte && !hasRangeHeader);
+    const verifyMac = Boolean(macKey && !startByte && !endByte);
     const hmac = verifyMac ? Crypto.createHmac('sha256', macKey).update(iv) : undefined;
+    const pendingPlaintext = verifyMac ? [] : null;
     let aes;
     const pushBytes = (bytes, push) => {
         if (startByte || endByte) {
@@ -877,7 +882,15 @@ export const downloadEncryptedContent = async (downloadUrl, { cipherKey, iv, mac
                 }
             }
             try {
-                pushBytes(aes.update(data), b => this.push(b));
+                const plaintext = aes.update(data);
+                if (pendingPlaintext) {
+                    if (plaintext.length) {
+                        pendingPlaintext.push(plaintext);
+                    }
+                }
+                else {
+                    pushBytes(plaintext, b => this.push(b));
+                }
                 callback();
             }
             catch (error) {
@@ -895,10 +908,25 @@ export const downloadEncryptedContent = async (downloadUrl, { cipherKey, iv, mac
                         throw new Boom('Media MAC mismatch', { statusCode: 422 });
                     }
                 }
-                pushBytes(aes.final(), b => this.push(b));
+                const finalChunk = aes.final();
+                if (pendingPlaintext) {
+                    for (const plaintext of pendingPlaintext) {
+                        this.push(plaintext);
+                    }
+                    pendingPlaintext.length = 0;
+                    if (finalChunk.length) {
+                        this.push(finalChunk);
+                    }
+                }
+                else {
+                    pushBytes(finalChunk, b => this.push(b));
+                }
                 callback();
             }
             catch (error) {
+                if (pendingPlaintext) {
+                    pendingPlaintext.length = 0;
+                }
                 callback(error);
             }
         }

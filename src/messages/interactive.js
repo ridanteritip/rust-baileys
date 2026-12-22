@@ -299,14 +299,14 @@ const getNativeFlowNameForButtons = buttons => {
         const nameAllowed = mapped == null || WEB_SUPPORTED_INTERACTIVE_FLOWS.includes(mapped);
         return !nameAllowed || (button?.name === 'quick_reply') !== firstIsQuickReply;
     });
-    if (breaksGrouping) {
+    if (breaksGrouping || firstIsQuickReply) {
         return MIXED_NATIVE_FLOW;
     }
     return getNativeFlowNameByButtonName(first?.name) ?? MIXED_NATIVE_FLOW;
 };
 
 export const getNativeFlowName = content => {
-    const interactive = content?.interactiveMessage;
+    const interactive = unwrapMessageContent(content)?.interactiveMessage;
     if (!interactive || interactive.shopStorefrontMessage) {
         return undefined;
     }
@@ -314,24 +314,65 @@ export const getNativeFlowName = content => {
     return buttons?.length ? getNativeFlowNameForButtons(buttons) : MIXED_NATIVE_FLOW;
 };
 
-const unwrap = content => {
+const WRAPPER_KEYS = [
+    'ephemeralMessage',
+    'viewOnceMessage',
+    'viewOnceMessageV2',
+    'viewOnceMessageV2Extension',
+    'documentWithCaptionMessage',
+    'deviceSentMessage',
+    'botForwardedMessage',
+    'albumMessage',
+    'associatedChildMessage',
+    'futureProofMessage',
+    'editedMessage',
+    'acp2SettingMessage',
+    'audioStickerMessage',
+    'audioStickerPackMessage',
+    'botGroupParticipantMessage',
+    'botInvokeMessage',
+    'botPlatformRegistrationSuccessMessage',
+    'botTaskMessage',
+    'eventCoverImage',
+    'groupMentionedMessage',
+    'groupStatusMentionMessage',
+    'groupStatusMessage',
+    'groupStatusMessageV2',
+    'limitSharingMessage',
+    'lottieStickerMessage',
+    'newsletterAdminProfileMessage',
+    'newsletterAdminProfileMessageV2',
+    'newsletterAdminProfileStatusMessage',
+    'newsletterScheduledMessage',
+    'pollCreationMessageV4',
+    'pollCreationOptionImageMessage',
+    'questionMessage',
+    'questionReplyMessage',
+    'spoilerMessage',
+    'statusAddYours',
+    'statusMentionMessage'
+];
+
+export const unwrapMessageContent = content => {
     for (let i = 0; i < 5 && content; i++) {
-        const inner = content.ephemeralMessage ||
-            content.viewOnceMessage ||
-            content.viewOnceMessageV2 ||
-            content.viewOnceMessageV2Extension ||
-            content.documentWithCaptionMessage ||
-            content.deviceSentMessage;
-        if (!inner?.message) {
+        let inner;
+        for (const key of WRAPPER_KEYS) {
+            const wrapper = content[key];
+            if (wrapper?.message) {
+                inner = wrapper.message;
+                break;
+            }
+        }
+        if (!inner) {
             break;
         }
-        content = inner.message;
+        content = inner;
     }
     return content;
 };
 
 export const getBizNodeForMessage = message => {
-    const content = unwrap(message);
+    const content = unwrapMessageContent(message);
     if (!content) {
         return undefined;
     }
@@ -345,12 +386,12 @@ export const getBizNodeForMessage = message => {
     if (nativeFlowName) {
         return {
             tag: 'biz',
-            attrs: {},
+            attrs: { native_flow_name: nativeFlowName },
             content: [
                 {
                     tag: 'interactive',
                     attrs: { type: 'native_flow', v: '1' },
-                    content: [{ tag: 'native_flow', attrs: { name: nativeFlowName } }]
+                    content: [{ tag: 'native_flow', attrs: { v: nativeFlowName === MIXED_NATIVE_FLOW ? '9' : '2', name: nativeFlowName } }]
                 }
             ]
         };
@@ -364,7 +405,7 @@ export const getInteractiveResponse = message => {
     if (!message) {
         return undefined;
     }
-    const content = unwrap(isWebMessageInfo(message) ? message.message : message);
+    const content = unwrapMessageContent(isWebMessageInfo(message) ? message.message : message);
     if (!content) {
         return undefined;
     }

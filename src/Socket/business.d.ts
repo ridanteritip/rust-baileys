@@ -86,7 +86,7 @@ export function makeBusinessSocket(config: any): {
         addBizAttributes: any;
         statusJidList: any;
     }) => Promise<any>;
-    sendReceipt: (jid: any, participant: any, messageIds: any, type: any) => Promise<void>;
+    sendReceipt: (jid: any, participant: any, messageIds: any, type: any, receiptClass?: any) => Promise<void>;
     sendReceipts: (keys: any, type: any) => Promise<void>;
     readMessages: (keys: any) => Promise<void>;
     refreshMediaConn: (forceGet?: boolean) => Promise<any>;
@@ -444,6 +444,26 @@ export function makeBusinessSocket(config: any): {
         isActive: boolean;
         timeEnforcementEnds: Date | undefined;
         enforcementType: any;
+        remainingMs?: number | null;
+        expired?: boolean;
     }>;
-    fetchNewChatMessageCap: () => Promise<any>;
+    fetchNewChatMessageCap: () => Promise<{
+        status: string;
+        capped: boolean;
+        warned: boolean;
+        unlimited: boolean;
+        totalQuota?: number;
+        usedQuota?: number;
+        remaining: number | null;
+        cycleStart?: number;
+        cycleEnd?: number;
+        serverTime?: number;
+        oteStatus?: string;
+        mvStatus?: string;
+        subscriptionStatus?: any;
+        response: any;
+    }>;
+    getAccountStatus: (options?: { refresh?: boolean }) => Promise<any>;
+    getAccountFailure: () => any;
+    clearAccountFailure: () => void;
 };

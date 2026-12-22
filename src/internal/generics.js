@@ -2,7 +2,7 @@
 import { Boom } from '@hapi/boom';
 import { createHash, randomBytes, randomFillSync } from 'crypto';
 import { proto } from '../../WAProto/index.js';
-const baileysVersion = [2, 3000, 1059801975];
+const baileysVersion = [2, 3000, 1060173787];
 import { DisconnectReason } from '../Types/index.js';
 import { getAllBinaryNodeChildren } from '../WABinary/index.js';
 import { sha256 } from '../crypto/index.js';
@@ -274,7 +274,10 @@ const CODE_MAP = {
 export const getErrorCodeFromStreamError = (node) => {
     const [reasonNode] = getAllBinaryNodeChildren(node);
     let reason = reasonNode?.tag || 'unknown';
-    const statusCode = +(node.attrs.code || CODE_MAP[reason] || DisconnectReason.badSession);
+    let statusCode = +(node.attrs.code || CODE_MAP[reason] || DisconnectReason.badSession);
+    if (reason === 'ack' && statusCode === DisconnectReason.badSession) {
+        statusCode = DisconnectReason.connectionClosed;
+    }
     if (statusCode === DisconnectReason.restartRequired) {
         reason = 'restart required';
     }

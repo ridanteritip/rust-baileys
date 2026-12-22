@@ -102,6 +102,7 @@ test('a2ui', async () => {
     assert.equal(interactive.contextInfo.isForwarded, true);
     assert.equal(calls[0].opts.additionalNodes[0].tag, 'biz');
     assert.equal(calls[0].opts.additionalNodes[0].content[0].content[0].attrs.name, 'cta_url');
+    assert.equal(calls[0].opts.additionalNodes[0].content[0].content[0].attrs.v, '2');
 
     const decoded = decodeBloksWidget(calls[0].message);
     assert.equal(decoded.type, BLOKS_A2UI_TYPE);
@@ -1152,6 +1153,21 @@ test('native-flow', async () => {
     assert.equal(NATIVE_FLOW_NAMES.includes('account_authentication_request'), true);
     assert.equal(isWebSupportedButtonName('address_message'), false);
     assert.equal(isWebSupportedButtonName('account_authentication_request'), false);
+    assert.equal(getNativeFlowNameByButtonName('offer_payment_account'), 'offer_payment_account');
+    assert.equal(getNativeFlowNameByButtonName('br_payment_state'), 'br_payment_state');
+    assert.equal(getNativeFlowNameByButtonName('booking_status'), 'booking_confirmation');
+    assert.equal(getNativeFlowNameByButtonName('menu_options'), 'menu_options');
+    assert.equal(getNativeFlowNameByButtonName('a2ui_reply_action'), 'a2ui_reply_action');
+    assert.equal(getNativeFlowNameByButtonName('voice_call'), undefined);
+    assert.equal(getNativeFlowNameByButtonName('video_call'), undefined);
+    assert.equal(getNativeFlowNameByButtonName('landline_call'), undefined);
+    assert.equal(getNativeFlowNameByButtonName('cta_pix_code_copy'), undefined);
+    assert.equal(getNativeFlowNameByButtonName('appointment'), undefined);
+    assert.equal(getNativeFlowNameByButtonName('cta_reminder'), undefined);
+    assert.equal(NATIVE_FLOW_NAMES.includes('offer_payment_account'), true);
+    assert.equal(NATIVE_FLOW_NAMES.includes('br_payment_state'), true);
+    assert.equal(NATIVE_FLOW_NAMES.includes('voice_call'), false);
+    assert.equal(NATIVE_FLOW_NAMES.includes('cta_pix_code_copy'), false);
 
     assert.equal(IN_THREAD_AUTH_STATUS.VERIFIED, 'VERIFIED');
     assert.deepEqual(accountAuthenticationRequest({ businessId: 'biz-1', ttlMinutes: 600 }), {

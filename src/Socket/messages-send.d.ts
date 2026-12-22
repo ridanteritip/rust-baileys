@@ -53,7 +53,7 @@ export function makeMessagesSocket(config: any): {
     setThemeGroup: (jid: string, content: import("../chat/theme.js").ChatThemeContent, options?: any) => Promise<proto.WebMessageInfo | import("../chat/theme.js").ChatThemeCatalog>;
     setThemGroup: (jid: string, content: import("../chat/theme.js").ChatThemeContent, options?: any) => Promise<proto.WebMessageInfo | import("../chat/theme.js").ChatThemeCatalog>;
     setTgemGroup: (jid: string, content: import("../chat/theme.js").ChatThemeContent, options?: any) => Promise<proto.WebMessageInfo | import("../chat/theme.js").ChatThemeCatalog>;
-    sendReceipt: (jid: any, participant: any, messageIds: any, type: any) => Promise<void>;
+    sendReceipt: (jid: any, participant: any, messageIds: any, type: any, receiptClass?: any) => Promise<void>;
     sendReceipts: (keys: any, type: any) => Promise<void>;
     readMessages: (keys: any) => Promise<void>;
     refreshMediaConn: (forceGet?: boolean) => Promise<any>;
@@ -403,8 +403,28 @@ export function makeMessagesSocket(config: any): {
         isActive: boolean;
         timeEnforcementEnds: Date | undefined;
         enforcementType: any;
+        remainingMs?: number | null;
+        expired?: boolean;
     }>;
-    fetchNewChatMessageCap: () => Promise<any>;
+    fetchNewChatMessageCap: () => Promise<{
+        status: string;
+        capped: boolean;
+        warned: boolean;
+        unlimited: boolean;
+        totalQuota?: number;
+        usedQuota?: number;
+        remaining: number | null;
+        cycleStart?: number;
+        cycleEnd?: number;
+        serverTime?: number;
+        oteStatus?: string;
+        mvStatus?: string;
+        subscriptionStatus?: any;
+        response: any;
+    }>;
+    getAccountStatus: (options?: { refresh?: boolean }) => Promise<any>;
+    getAccountFailure: () => any;
+    clearAccountFailure: () => void;
 };
 import { MessageRetryManager } from '../public-api.js';
 import { proto } from '../../WAProto/index.js';

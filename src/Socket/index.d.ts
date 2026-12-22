@@ -1,5 +1,5 @@
 /* Elaina Baileys maintained distribution. Upstream notices and license are preserved in LICENSE and NOTICE.md. */
-import type { UserFacingSocketConfig } from '../Types/index.js';
+import type { UserFacingSocketConfig, AccountFailureInfo, AccountStatus, AccountTemporaryBan, NewChatMessageCapResult, ReachoutTimelockState } from '../Types/index.js';
 export default makeWASocket;
 declare function makeWASocket(config: UserFacingSocketConfig): {
     communityQuery: (jid: any, type: any, content: any) => Promise<any>;
@@ -222,7 +222,7 @@ declare function makeWASocket(config: UserFacingSocketConfig): {
         addBizAttributes: any;
         statusJidList: any;
     }) => Promise<any>;
-    sendReceipt: (jid: any, participant: any, messageIds: any, type: any) => Promise<void>;
+    sendReceipt: (jid: any, participant: any, messageIds: any, type: any, receiptClass?: any) => Promise<void>;
     sendReceipts: (keys: any, type: any) => Promise<void>;
     readMessages: (keys: any) => Promise<void>;
     refreshMediaConn: (forceGet?: boolean) => Promise<any>;
@@ -281,7 +281,7 @@ declare function makeWASocket(config: UserFacingSocketConfig): {
     setThemGroup: (jid: string, content: import("../chat/theme.js").ChatThemeContent, options?: any) => Promise<import("../index.js").proto.WebMessageInfo | import("../chat/theme.js").ChatThemeCatalog>;
     setTgemGroup: (jid: string, content: import("../chat/theme.js").ChatThemeContent, options?: any) => Promise<import("../index.js").proto.WebMessageInfo | import("../chat/theme.js").ChatThemeCatalog>;
     sendMessage: (jid: any, content: any, options?: {}) => Promise<import("../index.js").proto.WebMessageInfo | undefined>;
-    helperElaina: (jid: string, prompt: string, options?: { quoted?: any; context?: string; send?: boolean; baileysVersion?: string }) => Promise<{ answer: string; refused: boolean; sent: any }>;
+    helperElaina: (jid: string, prompt: string, options?: { quoted?: any; message?: any; payload?: any; includePayload?: boolean; context?: string; send?: boolean; baileysVersion?: string; replyAs?: 'text' | 'document'; replyContent?: any; fileName?: string; caption?: string }) => Promise<{ answer: string; refused: boolean; sent: any; payload: any }>;
     executeWMexQuery: (variables: any, queryId: any, dataPath: any) => Promise<any>;
     newsletterCreate: (name: any, description: any) => Promise<{
         id: any;
@@ -592,24 +592,37 @@ declare function makeWASocket(config: UserFacingSocketConfig): {
     }>>;
     getLIDForUsername: (username: string) => Promise<string | null>;
     getUsernameForLID: (lid: string) => Promise<string | null>;
-    fetchAccountReachoutTimelock: () => Promise<{
-        isActive: boolean;
-        timeEnforcementEnds: Date | undefined;
-        enforcementType: any;
+    checkAccountHealth: (jid: string, options?: { refresh?: boolean }) => Promise<{
+        jid: string;
+        exists: boolean;
+        isBusiness: boolean;
+        verifiedName: string | null;
+        about: string | null;
+        hasProfilePhoto: boolean;
+        self: {
+            capped: boolean;
+            warned: boolean;
+            unlimited: boolean;
+            remaining: number | null;
+            status: string;
+            healthy: boolean;
+            blocked: boolean;
+            restricted: boolean;
+            permanentBan: boolean;
+            locked: boolean;
+            notAuthorized: boolean;
+            temporaryBan: AccountTemporaryBan | null;
+            temporarySuspension: ReachoutTimelockState | null;
+            reachoutTimeLock: ReachoutTimelockState | null;
+            failure: AccountFailureInfo | null;
+            capping: NewChatMessageCapResult | null;
+        } | null;
+        accountStatus: AccountStatus | null;
+        notes: string[];
     }>;
-    fetchNewChatMessageCap: () => Promise<{
-        status: string;
-        capped: boolean;
-        warned: boolean;
-        totalQuota?: number;
-        usedQuota?: number;
-        remaining?: number;
-        cycleStart?: number;
-        cycleEnd?: number;
-        serverTime?: number;
-        oteStatus?: string;
-        mvStatus?: string;
-        subscriptionStatus?: string;
-        response: any;
-    }>;
+    fetchAccountReachoutTimelock: () => Promise<ReachoutTimelockState>;
+    fetchNewChatMessageCap: () => Promise<NewChatMessageCapResult>;
+    getAccountStatus: (options?: { refresh?: boolean }) => Promise<AccountStatus>;
+    getAccountFailure: () => AccountFailureInfo | null;
+    clearAccountFailure: () => void;
 };

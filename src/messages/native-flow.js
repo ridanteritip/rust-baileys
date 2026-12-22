@@ -27,7 +27,9 @@ export const NATIVE_FLOW_NAMES = Object.freeze([
     'a2ui_reply_action',
     'account_authentication_request',
     'address_message',
-    'mpm'
+    'mpm',
+    'offer_payment_account',
+    'br_payment_state'
 ])
 
 const BUTTON_NAME_TO_FLOW = Object.freeze({
@@ -56,7 +58,17 @@ const BUTTON_NAME_TO_FLOW = Object.freeze({
     form_message: 'form_message',
     account_authentication_request: 'account_authentication_request',
     address_message: 'address_message',
-    mpm: 'mpm'
+    mpm: 'mpm',
+    cta_catalog: 'cta_catalog',
+    send_location: 'send_location',
+    call_permission_request: 'call_permission_request',
+    wa_payment_transaction_details: 'wa_payment_transaction_details',
+    automated_greeting_message_view_catalog: 'automated_greeting_message_view_catalog',
+    booking_status: 'booking_confirmation',
+    menu_options: 'menu_options',
+    a2ui_reply_action: 'a2ui_reply_action',
+    offer_payment_account: 'offer_payment_account',
+    br_payment_state: 'br_payment_state'
 })
 
 export const WEB_SUPPORTED_INTERACTIVE_FLOWS = Object.freeze([

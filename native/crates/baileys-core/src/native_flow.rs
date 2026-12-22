@@ -1,6 +1,6 @@
 //! Port of `src/messages/native-flow.js`.
 
-pub const NATIVE_FLOW_NAMES: [&str; 28] = [
+pub const NATIVE_FLOW_NAMES: [&str; 30] = [
     "booking_confirmation",
     "order_details",
     "order_status",
@@ -29,9 +29,11 @@ pub const NATIVE_FLOW_NAMES: [&str; 28] = [
     "account_authentication_request",
     "address_message",
     "mpm",
+    "offer_payment_account",
+    "br_payment_state",
 ];
 
-static BUTTON_NAME_TO_FLOW: [(&str, &str); 26] = [
+static BUTTON_NAME_TO_FLOW: [(&str, &str); 34] = [
     ("review_and_pay", "order_details"),
     ("payment_info", "payment_info"),
     ("review_order", "order_status"),
@@ -61,6 +63,20 @@ static BUTTON_NAME_TO_FLOW: [(&str, &str); 26] = [
     ),
     ("address_message", "address_message"),
     ("mpm", "mpm"),
+    ("send_location", "send_location"),
+    (
+        "wa_payment_transaction_details",
+        "wa_payment_transaction_details",
+    ),
+    (
+        "automated_greeting_message_view_catalog",
+        "automated_greeting_message_view_catalog",
+    ),
+    ("booking_status", "booking_confirmation"),
+    ("menu_options", "menu_options"),
+    ("a2ui_reply_action", "a2ui_reply_action"),
+    ("offer_payment_account", "offer_payment_account"),
+    ("br_payment_state", "br_payment_state"),
 ];
 
 pub const WEB_SUPPORTED_INTERACTIVE_FLOWS: [&str; 15] = [
